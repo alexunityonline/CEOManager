@@ -2,7 +2,14 @@
 
 Alex Pattenden's operating system for Unity Online. See `CLAUDE.md` for the brief.
 
-## First run
+## How this copy runs
+
+- Code: private repo `alexunityonline/ceomanager`, deployed by Vercel (team Unity Online) on every push to `main`.
+- Database: Supabase project in the Unity Online organisation, London region.
+- Secrets: set in Vercel, Settings > Environment Variables. Never in chat, documents or commits.
+- Switched off: nudges, team messages and due-today (`src/lib/features.ts`). The SEO and Paid briefings write signals only.
+
+## First run (local, optional)
 
 1. Copy `.env.example` to `.env` and fill in the values, including `APP_PASSWORD` (the app will not load without it) and `CRON_SECRET`. Never commit `.env`.
 2. `npm install`

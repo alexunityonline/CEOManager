@@ -14,7 +14,6 @@
     "briefing": "tsx --conditions=react-server scripts/briefing.ts",
     "nudge": "tsx --conditions=react-server scripts/nudge.ts",
     "due-today": "tsx --conditions=react-server scripts/due-today.ts",
-    "import:trello": "tsx scripts/import-trello.ts",
     "mcp:test": "tsx scripts/mcp-test.ts"
   },
   "dependencies": {
