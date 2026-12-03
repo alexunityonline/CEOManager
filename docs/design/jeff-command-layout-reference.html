@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jeff command centre, brain layout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#08070C}
+a{color:#B8A4FF}a:hover{color:#D6CBFF}
+@keyframes jbpulse{0%{transform:scale(1);opacity:.5}50%{transform:scale(1.06);opacity:.85}100%{transform:scale(1);opacity:.5}}
+@keyframes jbtwinkle{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
+@keyframes jbspin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #08070C; color: #EEEBF5; font-family: 'Geist', system-ui, sans-serif; font-size: 13px; line-height: 1.45">
+<div style="max-width: 1440px; margin: 0 auto; padding: 16px 24px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+
+<!-- HEADER, as Jeff today -->
+<header style="display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid #1F1C28">
+<div>
+<div style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 0.04em; line-height: 1">JEFF</div>
+<div style="font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #9C97AE; margin-top: 6px">PERFORMANCE COMMAND CENTRE</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<nav aria-label="Views" style="display: flex; gap: 4px; padding: 4px; background: #110F17; border: 1px solid #26222F; border-radius: 10px">
+<a href="#command" style="padding: 8px 16px; border-radius: 7px; background: {{accent}}; color: #08070C; font-weight: 600; text-decoration: none; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em">COMMAND</a>
+<a href="#board" style="padding: 8px 16px; border-radius: 7px; color: #C9C4D6; text-decoration: none; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em">BOARD</a>
+<a href="#future" style="padding: 8px 16px; border-radius: 7px; color: #C9C4D6; text-decoration: none; font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.08em">FUTURE</a>
+</nav>
+<div style="display: flex; gap: 16px; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #9C97AE">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #56D98A"></span>BOARD · <span style="color: #EEEBF5">CONNECTED</span></span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #56D98A"></span>DATABASE · <span style="color: #EEEBF5">CONNECTED</span></span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #56D98A"></span>BRIEFINGS · <span style="color: #EEEBF5">CONNECTED</span></span>
+</div>
+</div>
+<div style="text-align: right">
+<div style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 34px; line-height: 1">20:24<span style="color: {{accent}}; font-size: 18px">:05</span></div>
+<div style="font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #9C97AE; margin-top: 6px">WED, 30 SEPT 2026</div>
+</div>
+</header>
+
+<!-- THREE COLUMNS -->
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<!-- LEFT: DO -->
+<div style="flex: 0 1 340px; min-width: 300px; display: flex; flex-direction: column; gap: 18px">
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.14em"><span style="color: {{accent}}">NEXT MOVES <span style="color: #9C97AE">· JEFF RANKED</span></span><span style="color: #9C97AE">4</span></div>
+<sc-for list="{{moves}}" as="m" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 10px 10px 12px; background: #110F17; border: 1px solid #221E2B; border-radius: 10px">
+<span style="font-family: 'Syne', sans-serif; font-weight: 700; color: {{accent}}; font-size: 14px">{{m.n}}</span>
+<div style="min-width: 0"><div style="font-weight: 600">{{m.title}}</div><div style="color: #9C97AE; font-size: 11px">{{m.sub}}</div></div>
+<button type="button" style="min-height: 34px; padding: 0 12px; border-radius: 7px; border: 1px solid #3A3450; background: transparent; color: #EEEBF5; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.08em; cursor: pointer">{{m.cta}}</button>
+</div>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.14em"><span style="color: {{accent}}">TODAY <span style="color: #9C97AE">· 4 CARDS</span></span><a href="#board" style="text-decoration: none; color: #9C97AE">OPEN BOARD →</a></div>
+<sc-for list="{{today}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #110F17; border: 1px solid #221E2B; border-radius: 10px">
+<input type="checkbox" aria-label="Complete card" style="width: 16px; height: 16px; accent-color: #9B7BFF; margin: 0">
+<div style="flex-grow: 1; min-width: 0"><div style="font-weight: 600">{{t.title}}</div><div style="color: #9C97AE; font-size: 11px">{{t.area}}</div></div>
+<span style="{{t.tagStyle}}">{{t.tag}}</span>
+</div>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.14em"><span style="color: {{accent}}">AGENT QUEUE <span style="color: #9C97AE">· 8 AWAITING</span></span><a href="#queue" style="text-decoration: none; color: #9C97AE">ALL →</a></div>
+<sc-for list="{{agents}}" as="a" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 10px 10px 12px; background: #110F17; border: 1px solid #221E2B; border-radius: 10px">
+<div style="min-width: 0"><div style="font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.12em; color: #C4B2FF">{{a.skill}}</div><div style="font-weight: 600">{{a.title}}</div><div style="color: #9C97AE; font-size: 11px">{{a.plan}}</div></div>
+<div style="display: flex; gap: 4px">
+<button type="button" aria-label="Reject plan" style="width: 34px; height: 34px; border-radius: 7px; border: 1px solid #3A3450; background: transparent; color: #C9C4D6; cursor: pointer; font-family: inherit">✕</button>
+<button type="button" aria-label="Approve plan" style="width: 34px; height: 34px; border-radius: 7px; border: 0; background: {{accent}}; color: #08070C; cursor: pointer; font-family: inherit; font-weight: 700">✓</button>
+</div>
+</div>
+</sc-for>
+</section>
+</div>
+
+<!-- CENTRE: BRAIN -->
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; position: relative">
+<div style="font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #9C97AE; display: flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{accent}}"></span>CORE · <span style="color: #EEEBF5">IDLE</span></div>
+
+<div style="position: relative; width: 100%; max-width: 680px; height: {{stageH}}px">
+<!-- brain, same particle sphere as Jeff today -->
+<div style="position: absolute; left: 50%; top: 50%; width: {{orb}}px; height: {{orb}}px; margin-left: {{orbOff}}px; margin-top: {{orbOff}}px">
+<div style="position: absolute; inset: 25%; border-radius: 50%; background: radial-gradient(circle, rgba(170,140,255,0.35) 0%, rgba(109,74,255,0.10) 50%, rgba(8,7,12,0) 75%); animation: jbpulse 5s ease-in-out infinite"></div>
+<sc-for list="{{links}}" as="l" hint-placeholder-count="40">
+<span style="{{l.style}}"></span>
+</sc-for>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="120">
+<span style="{{d.style}}"></span>
+</sc-for>
+</div>
+
+<!-- KPI readouts in the corners -->
+<div style="position: absolute; left: 0; top: 8px; width: 140px">
+<div style="font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #9C97AE">SEO · ON SCHEDULE</div>
+<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1">84%</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #F7B548">−11pp</span></div>
+<div style="height: 3px; background: #26222F; border-radius: 3px; position: relative; margin-top: 4px"><div style="width: 84%; height: 100%; background: #F7B548; border-radius: 3px"></div><div style="position: absolute; left: 95%; top: -3px; width: 2px; height: 9px; background: #EEEBF5"></div></div>
+<div style="font-size: 11px; color: #9C97AE; margin-top: 4px">135/161 · base 95%</div>
+</div>
+<div style="position: absolute; right: 0; top: 8px; width: 140px; text-align: right">
+<div style="font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #9C97AE">PAID · ON SCHEDULE</div>
+<div style="display: flex; align-items: baseline; gap: 6px; justify-content: flex-end"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #56D98A">−2pp</span><span style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1">93%</span></div>
+<div style="height: 3px; background: #26222F; border-radius: 3px; position: relative; margin-top: 4px"><div style="width: 93%; height: 100%; background: #56D98A; border-radius: 3px"></div><div style="position: absolute; left: 95%; top: -3px; width: 2px; height: 9px; background: #EEEBF5"></div></div>
+<div style="font-size: 11px; color: #9C97AE; margin-top: 4px">476/513 · base 95%</div>
+</div>
+<div style="position: absolute; left: 0; bottom: 8px; width: 140px">
+<div style="font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #9C97AE">OVERDUE</div>
+<div style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1">19</div>
+<div style="font-size: 11px; color: #9C97AE">SEO 12 · Paid 7</div>
+</div>
+<div style="position: absolute; right: 0; bottom: 8px; width: 140px; text-align: right">
+<div style="font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.14em; color: #9C97AE">RISKS &amp; CASES</div>
+<div style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1; color: #FF7A7A">25</div>
+<div style="font-size: 11px; color: #9C97AE">SEO 10 · Paid 15</div>
+</div>
+</div>
+
+<!-- command bar, under the brain -->
+<div style="width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 1">
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; background: rgba(17,15,23,0.92); border: 1px solid #3A3450; border-radius: 12px">
+<label for="jb-cmd" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Tell Jeff</label>
+<input id="jb-cmd" type="text" placeholder="Add a card, run /audit, or nudge someone…" style="flex-grow: 1; min-width: 0; min-height: 40px; background: transparent; border: 0; color: #EEEBF5; font-family: inherit; font-size: 14px; outline: none">
+<span style="font-family: 'Geist Mono', monospace; font-size: 10px; color: #9C97AE; padding: 3px 7px; border: 1px solid #3A3450; border-radius: 5px">N</span>
+<button type="button" aria-label="Voice capture" style="width: 40px; height: 40px; border-radius: 9px; border: 0; background: {{accent}}; color: #08070C; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center">
+<button type="button" style="min-height: 30px; padding: 0 10px; border-radius: 99px; border: 1px solid #26222F; background: #110F17; color: #C9C4D6; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.06em; cursor: pointer">SEO MAP</button>
+<button type="button" style="min-height: 30px; padding: 0 10px; border-radius: 99px; border: 1px solid #26222F; background: #110F17; color: #C9C4D6; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.06em; cursor: pointer">GOOGLE ADS BUILD</button>
+<button type="button" style="min-height: 30px; padding: 0 10px; border-radius: 99px; border: 1px solid #26222F; background: #110F17; color: #C9C4D6; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.06em; cursor: pointer">TECHNICAL AUDIT</button>
+<button type="button" style="min-height: 30px; padding: 0 10px; border-radius: 99px; border: 1px solid #26222F; background: #110F17; color: #C9C4D6; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.06em; cursor: pointer">QA REVIEW</button>
+</div>
+</div>
+
+<!-- wordmark, state pills and grid floor as Jeff today -->
+<div style="position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 0 8px; overflow: hidden">
+<div style="position: absolute; left: -20%; right: -20%; bottom: -40px; height: 220px; background-image: linear-gradient(rgba(155,123,255,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(155,123,255,0.10) 1px, transparent 1px); background-size: 44px 44px; transform: perspective(300px) rotateX(58deg); transform-origin: 50% 100%"></div>
+<div style="position: relative; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 48px; letter-spacing: 0.06em; line-height: 1">JEFF</div>
+<div style="position: relative; display: flex; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.12em">
+<span style="padding: 5px 10px; border: 1px solid {{accent}}; border-radius: 6px; color: #EEEBF5">IDLE</span>
+<span style="padding: 5px 10px; color: #9C97AE">LISTENING</span>
+<span style="padding: 5px 10px; color: #9C97AE">WORKING</span>
+<span style="padding: 5px 10px; color: #9C97AE">SPEAKING</span>
+</div>
+</div>
+</div>
+
+<!-- RIGHT: TEAM -->
+<div style="flex: 0 1 340px; min-width: 300px; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{teams}}" as="tm" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.14em"><span style="color: {{accent}}">{{tm.name}} <span style="color: #9C97AE">· {{tm.time}}</span></span><a href="#team" style="text-decoration: none; color: #9C97AE">1 IN INBOX · TRIAGE →</a></div>
+<div style="padding: 12px; background: #110F17; border: 1px solid #221E2B; border-radius: 10px; display: flex; flex-direction: column; gap: 10px">
+<div>
+<div style="display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px"><div style="{{tm.redW}}"></div><div style="{{tm.ambW}}"></div><div style="{{tm.grnW}}"></div></div>
+<div style="display: flex; gap: 12px; margin-top: 6px; font-size: 11px; color: #C9C4D6"><span>{{tm.red}} red</span><span>{{tm.amber}} amber</span><span>{{tm.green}} green</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{tm.chips}}" as="c" hint-placeholder-count="4">
+<div style="background: #17141F; border-radius: 8px; padding: 6px 4px; text-align: center"><div style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; line-height: 1.2">{{c.v}}</div><div style="font-size: 10px; color: #9C97AE">{{c.l}}</div></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{tm.reds}}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 6px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid #1F1C28">
+<span style="width: 6px; height: 6px; border-radius: 50%; background: #FF6B6B"></span>
+<div style="min-width: 0"><div style="font-weight: 500; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.client}}</div><div style="font-size: 10px; color: #9C97AE">{{r.owner}}{{r.note}}</div></div>
+<button type="button" aria-label="Draft nudge" style="min-height: 28px; padding: 0 8px; border-radius: 6px; border: 1px solid #3A3450; background: transparent; color: #C9C4D6; font-family: 'Geist Mono', monospace; font-size: 9px; letter-spacing: 0.08em; cursor: pointer">NUDGE</button>
+</div>
+</sc-for>
+<a href="#team" style="padding-top: 7px; border-top: 1px solid #1F1C28; font-size: 11px; text-decoration: none">{{tm.more}}</a>
+</div>
+</div>
+</section>
+</sc-for>
+
+<section style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: 0.14em"><span style="color: {{accent}}">SLT <span style="color: #9C97AE">· WEEKLY BRIEF</span></span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: #110F17; border: 1px solid #221E2B; border-radius: 10px">
+<div style="flex-grow: 1"><div style="font-weight: 600">Mon 5 Oct, 07:00</div><div style="font-size: 11px; color: #9C97AE">Ready for the 09:00 SLT</div></div>
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #C4B2FF">4D 11H</span>
+</div>
+</section>
+</div>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9B7BFF","options":["#9B7BFF","#6FA8FF","#FF9F5A","#7FE3A6"]},"orb":{"editor":"range","default":520,"min":380,"max":600,"step":10,"unit":"px"},"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var accent = this.props.accent ?? '#9B7BFF';
+    var orb = this.props.orb ?? 520;
+    var R = orb / 2;
+    var seed = 11;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    var pts = [];
+    var dots = [];
+    for (var i = 0; i < 900; i++) {
+      var ang = rnd() * Math.PI * 2;
+      var rad = Math.pow(rnd(), 1.35) * (R - 4);
+      var x = R + Math.cos(ang) * rad;
+      var y = R + Math.sin(ang) * rad;
+      pts.push([x, y]);
+      var big = rnd();
+      var s = big < 0.04 ? 4 : (big < 0.2 ? 2.4 : 1.5);
+      var op = (0.25 + (1 - rad / R) * 0.7).toFixed(2);
+      var anim = (i % 4 === 0) ? ';animation:jbtwinkle ' + (2 + rnd() * 4).toFixed(1) + 's ease-in-out ' + (rnd() * 4).toFixed(1) + 's infinite' : '';
+      var glow = s >= 2.4 ? ';box-shadow:0 0 6px ' + accent : '';
+      dots.push({ style: 'position:absolute;left:' + (x - s / 2).toFixed(1) + 'px;top:' + (y - s / 2).toFixed(1) + 'px;width:' + s + 'px;height:' + s + 'px;border-radius:50%;background:' + accent + ';opacity:' + op + glow + anim });
+    }
+    var links = [];
+    for (var k = 0; k < 900 && links.length < 140; k += 3) {
+      var p = pts[k];
+      var dr = Math.hypot(p[0] - R, p[1] - R);
+      if (dr < R * 0.35) continue;
+      for (var j = k + 1; j < Math.min(k + 60, 900); j++) {
+        var q = pts[j];
+        var dx = q[0] - p[0], dy = q[1] - p[1];
+        var len = Math.hypot(dx, dy);
+        if (len > 18 && len < 70) {
+          links.push({ style: 'position:absolute;left:' + p[0].toFixed(1) + 'px;top:' + p[1].toFixed(1) + 'px;width:' + len.toFixed(1) + 'px;height:1px;background:' + accent + ';opacity:0.28;transform-origin:0 0;transform:rotate(' + Math.atan2(dy, dx).toFixed(3) + 'rad)' });
+          break;
+        }
+      }
+    }
+    var stageH = orb + 40;
+    var tag = function (bg, fg) { return 'padding:3px 7px;border-radius:99px;background:' + bg + ';color:' + fg + ';font-family:Geist Mono,monospace;font-size:9px;letter-spacing:0.06em;white-space:nowrap'; };
+    var bar = function (c, n, t) { return 'width:' + (n / t * 100).toFixed(1) + '%;background:' + c; };
+    return {
+      accent: accent, orb: orb, orbOff: -R, dots: dots, links: links, stageH: stageH,
+      moves: [
+        { n: '01', title: 'Approve 8 agent jobs', sub: 'Plans back, waiting on you', cta: 'REVIEW' },
+        { n: '02', title: 'Triage 2 briefing actions', sub: 'SEO 06:40 · Paid 06:49', cta: 'TRIAGE' },
+        { n: '03', title: 'SEO 11pp behind baseline', sub: 'Declan owns 3 of 4 reds shown', cta: 'NUDGE' },
+        { n: '04', title: 'Drapers leaving end Oct', sub: 'SEO retention risk', cta: 'OPEN' }
+      ],
+      today: [
+        { title: '[Today card]', area: '[Client / area]', tag: 'URGENT', tagStyle: tag('#2A1719', '#FF9A9A') },
+        { title: '[Today card]', area: '[Client / area]', tag: 'WAITING', tagStyle: tag('#2A2314', '#F7C46A') },
+        { title: '[Today card]', area: '[Client / area]', tag: 'BOT', tagStyle: tag('#1F1936', '#C4B2FF') },
+        { title: '[Today card]', area: '[Client / area]', tag: 'PARTLY', tagStyle: tag('#1C2A22', '#7FE3A6') }
+      ],
+      agents: [
+        { skill: '[SKILL]', title: '[Agent job]', plan: '[Plan summary]' },
+        { skill: '[SKILL]', title: '[Agent job]', plan: '[Plan summary]' },
+        { skill: '[SKILL]', title: '[Agent job]', plan: '[Plan summary]' }
+      ],
+      teams: [
+        { name: 'SEO', time: 'WED 30 SEPT, 06:40', red: 15, amber: 91, green: 38,
+          redW: bar('#FF6B6B', 15, 144), ambW: bar('#F7B548', 91, 144), grnW: bar('#56D98A', 38, 144),
+          chips: [{ v: 12, l: 'Overdue' }, { v: 46, l: 'No summary' }, { v: 2, l: 'Onboarding' }, { v: 0, l: 'Mgr QA' }],
+          reds: [
+            { client: 'Aquajet Cleaning Equipment', owner: 'Nicholas Hayhoe', note: '' },
+            { client: 'Harbour Marine Services Ltd', owner: 'Declan Ebsworth', note: '' },
+            { client: 'Ace Drainage And Water Solutions', owner: 'Declan Ebsworth', note: '' },
+            { client: 'Drapers Material Handling Ltd', owner: 'Declan Ebsworth', note: ' · leaving end Oct' }
+          ], more: '+ 11 more red' },
+        { name: 'PAID', time: 'WED 30 SEPT, 06:49', red: 21, amber: 79, green: 100,
+          redW: bar('#FF6B6B', 21, 200), ambW: bar('#F7B548', 79, 200), grnW: bar('#56D98A', 100, 200),
+          chips: [{ v: 7, l: 'Overdue' }, { v: 1, l: 'New builds' }, { v: 15, l: 'Risks' }, { v: 0, l: 'Lead QA' }],
+          reds: [
+            { client: 'APS Projects · Meta Ads', owner: 'Rob', note: '' },
+            { client: 'Aramar · Google Ads', owner: 'Daniel', note: '' },
+            { client: 'Carrier3PL Ltd · Google Ads', owner: 'Daniel', note: '' },
+            { client: 'Castor Wheels · Search & Shopping', owner: 'Nathan', note: '' }
+          ], more: '+ 17 more red' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

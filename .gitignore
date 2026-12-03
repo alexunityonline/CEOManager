@@ -1,0 +1,30 @@
+# Secrets. Never commit.
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# Local database backups (pg_dump)
+backups/
+
+# Logs and OS files
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.vercel
+
+# Trello export used once for the import. Holds personal data, never commit.
+trello.json
