@@ -28,26 +28,6 @@
     {
       "path": "/api/cron/due-today",
       "schedule": "0 14 * * 1-5"
-    },
-    {
-      "path": "/api/cron/spine-map",
-      "schedule": "0 5 * * 0"
-    },
-    {
-      "path": "/api/cron/spine-crawl",
-      "schedule": "0 2 * * *"
-    },
-    {
-      "path": "/api/cron/spine-rankings",
-      "schedule": "0 3 * * *"
-    },
-    {
-      "path": "/api/cron/spine-old-urls",
-      "schedule": "30 3 * * *"
-    },
-    {
-      "path": "/api/cron/spine-score",
-      "schedule": "0 4 * * *"
     }
   ]
 }

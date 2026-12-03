@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, Orbit, SquareKanban, Telescope } from "lucide-react";
+import { Orbit, SquareKanban, Telescope } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Board } from "@/components/board/board";
@@ -105,14 +105,6 @@ export function Dashboard({ board, suggestions, agentQueue, seoBriefing, paidBri
                 {name}
               </button>
             ))}
-            {/* Spine has its own page: issues per client, not a view over the board. */}
-            <Link
-              href="/spine"
-              className="flex items-center gap-1.5 rounded-[2px] px-3 py-1 font-display text-[12px] font-semibold tracking-[0.06em] uppercase text-hud-muted transition-colors hover:text-hud-text"
-            >
-              <Activity className="size-3.5" />
-              Spine
-            </Link>
           </div>
           <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1" aria-label="Status">
             {status.map((s) => (
