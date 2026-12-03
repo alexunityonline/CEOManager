@@ -56,5 +56,5 @@ grant execute on function public.reorder_tasks(uuid, text, uuid[]) to service_ro
 -- The owner. Real data, not mock, so it lives in a migration.
 -- ---------------------------------------------------------------------
 insert into public.users (email, display_name, role)
-values ('max.planck@unity.online', 'Max Planck', 'owner')
+values ('alex@unity.online', 'Alex Pattenden', 'owner')
 on conflict (email) do nothing;
