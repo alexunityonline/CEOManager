@@ -4,7 +4,7 @@ import type { SltOverview } from "@/lib/briefings/slt-rules";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 import { getSltRun, getSltRuns } from "@/lib/tasks";
 
-export const metadata: Metadata = { title: "SLT brief · JEFF" };
+export const metadata: Metadata = { title: "SLT brief · CEO Manager" };
 
 // Always read fresh. Re-run now runs the whole brief, so allow five minutes.
 export const dynamic = "force-dynamic";

@@ -1,5 +1,5 @@
 // Nudges: a short Teams message from Max to someone with overdue workflow,
-// or with tasks due today that are still open mid-afternoon. Jeff drafts
+// or with tasks due today that are still open mid-afternoon. CEO Manager drafts
 // it from the latest run, Max reads and edits it, and it goes out as Max
 // when he sends it from Teams (see decisions log 2026-12-02).
 //
@@ -313,7 +313,7 @@ export async function draftNudge(
 }
 
 // Marks a draft as sent or discarded. "Sent" means Max opened it in
-// Teams: Jeff cannot see whether he pressed Enter there.
+// Teams: the app cannot see whether he pressed Enter there.
 export async function closeNudge(id: string, outcome: "sent" | "discarded", body: string | null): Promise<boolean> {
   const db = supabaseAdmin();
   const { data: row } = await db.from("nudges").select("draft_body, context").eq("id", id).eq("status", "draft").maybeSingle();

@@ -1,4 +1,4 @@
--- Jeff as a remote MCP server, so Claude can add and manage cards by
+-- CEO Manager as a remote MCP server, so Claude can add and manage cards by
 -- voice or chat from the Claude app.
 --
 -- * source 'claude_mcp' marks a card made through the connector.

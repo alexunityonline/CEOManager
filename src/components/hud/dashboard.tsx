@@ -4,7 +4,7 @@ import { Orbit, SquareKanban, Telescope } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Board } from "@/components/board/board";
-import { JeffMark, JeffWordmark } from "@/components/brand/jeff-logo";
+import { AppMark, AppWordmark } from "@/components/brand/app-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import type { BoardData, Task } from "@/lib/board";
 import type { PaidOverview } from "@/lib/briefings/paid-manager";
@@ -78,9 +78,9 @@ export function Dashboard({ board, suggestions, agentQueue, seoBriefing, paidBri
             }}
             className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hud-accent"
           >
-            <JeffMark size={28} className="sm:hidden" />
+            <AppMark size={28} className="sm:hidden" />
             <span className="hidden sm:inline-flex">
-              <JeffWordmark height={24} />
+              <AppWordmark height={24} />
             </span>
           </Link>
           <p className="hud-label mt-1 truncate text-[9px]">Performance command centre</p>

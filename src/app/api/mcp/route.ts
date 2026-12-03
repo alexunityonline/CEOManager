@@ -1,9 +1,9 @@
-// Jeff's task board as a remote MCP server, for the Claude connector.
+// CEO Manager's task board as a remote MCP server, for the Claude connector.
 //
 // Streamable HTTP, stateless: each request gets a fresh server and
 // transport, which suits Vercel functions and needs no session store.
 //
-// Auth is `Authorization: Bearer <JEFF_MCP_TOKEN>`, checked here rather
+// Auth is `Authorization: Bearer <MCP_TOKEN>`, checked here rather
 // than in the proxy so refused attempts can be logged. A missing token
 // keeps the route shut. Every tool call is logged to mcp_calls, and so is
 // every refusal, with the reason but never the header's value.
@@ -30,13 +30,13 @@ export const dynamic = "force-dynamic";
 // The token from an Authorization header as typed into the connector
 // dialog. Forgives the usual paste slips: no scheme, a doubled one or one
 // with the space lost ("Bearer<token>"), quotes, and the whole
-// JEFF_MCP_TOKEN=... line from .env.
+// MCP_TOKEN=... line from .env.
 function presentedToken(header: string): string {
   return header
     .trim()
     .replace(/^(?:bearer\s*)+/i, "")
     .replace(/^["']|["']$/g, "")
-    .replace(/^JEFF_MCP_TOKEN=/, "")
+    .replace(/^MCP_TOKEN=/, "")
     .trim();
 }
 
@@ -79,7 +79,7 @@ async function run(tool: string, args: unknown, fn: () => Promise<Outcome>) {
     const known = err instanceof CardError;
     if (!known) console.error(`[mcp:${tool}]`, err);
     summary = known ? err.message : "Internal error";
-    text = known ? err.message : "Something went wrong on Jeff's side. Try again shortly.";
+    text = known ? err.message : "Something went wrong on CEO Manager's side. Try again shortly.";
   }
 
   const { error } = await supabaseAdmin()
@@ -91,14 +91,14 @@ async function run(tool: string, args: unknown, fn: () => Promise<Outcome>) {
 }
 
 function buildServer(): McpServer {
-  const server = new McpServer({ name: "jeff", version: "1.0.0" });
+  const server = new McpServer({ name: "ceo-manager", version: "1.0.0" });
 
   server.registerTool(
     "add_card",
     {
       title: "Add card",
       description:
-        "Add a card to Max's task board in Jeff. Defaults to the Day to Day board, Inbox list, no labels. " +
+        "Add a card to Max's task board in CEO Manager. Defaults to the Day to Day board, Inbox list, no labels. " +
         "Always creates the card. If similar open cards exist they come back in possible_duplicates: " +
         "mention them to Max so he can decide, but the new card is already saved.",
       inputSchema: {
@@ -228,8 +228,8 @@ function buildServer(): McpServer {
 }
 
 async function handle(request: Request): Promise<Response> {
-  const token = process.env.JEFF_MCP_TOKEN;
-  if (!token) return Response.json({ error: "JEFF_MCP_TOKEN is not set" }, { status: 503 });
+  const token = process.env.MCP_TOKEN;
+  if (!token) return Response.json({ error: "MCP_TOKEN is not set" }, { status: 503 });
 
   const reason = refusal(request, token);
   if (reason) {

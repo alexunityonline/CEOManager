@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
-import { JeffWordmark } from "@/components/brand/jeff-logo";
+import { AppWordmark } from "@/components/brand/app-logo";
 import { cn } from "@/lib/utils";
 import type { OrbState } from "./orb";
 
@@ -52,7 +52,7 @@ export function OrbStage({ state, children }: { state: OrbState; children?: Reac
 export function OrbFooter({ state, onPreview }: { state: OrbState; onPreview: (state: OrbState) => void }) {
   return (
     <div className="relative flex flex-col items-center">
-      <JeffWordmark width={200} />
+      <AppWordmark width={200} />
       <div className="mt-3 mb-1 flex gap-1" role="group" aria-label="Preview orb states">
         {STATES.map((s) => (
           <button

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "JEFF",
-    short_name: "JEFF",
+    name: "CEO Manager",
+    short_name: "CEO Manager",
     description: "Max's personal operating system for Unity Online",
     start_url: "/",
     display: "standalone",

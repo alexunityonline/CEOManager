@@ -13,7 +13,7 @@ import { requireEnv } from "./env";
 
 const base = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
 const url = new URL(`${base}/api/mcp`);
-const token = requireEnv("JEFF_MCP_TOKEN");
+const token = requireEnv("MCP_TOKEN");
 
 function check(condition: unknown, message: string): asserts condition {
   if (!condition) {
@@ -48,7 +48,7 @@ async function main() {
   const discovery = await fetch(`${base}/.well-known/oauth-protected-resource`, { redirect: "manual" });
   check(discovery.status === 404, `OAuth discovery is 404, so Claude does not offer sign-in (${discovery.status})`);
 
-  const client = new Client({ name: "jeff-mcp-test", version: "1.0.0" });
+  const client = new Client({ name: "ceo-manager-mcp-test", version: "1.0.0" });
   await client.connect(
     new StreamableHTTPClientTransport(url, { requestInit: { headers: { Authorization: `Bearer ${token}` } } }),
   );

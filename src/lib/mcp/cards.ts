@@ -35,7 +35,6 @@ const FUTURE_ALIASES: Record<string, string> = {
   client: "future_client",
   internal: "future_internal",
   internal_tooling: "future_internal",
-  jeff: "future_internal",
   team: "future_team",
   slt: "future_slt",
   ideas: "future_ideas",

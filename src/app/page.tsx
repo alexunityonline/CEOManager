@@ -4,7 +4,7 @@ import { Dashboard, type View } from "@/components/hud/dashboard";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 import type { PaidOverview } from "@/lib/briefings/paid-manager";
 import type { SeoOverview } from "@/lib/briefings/seo-manager";
-import { APP_NAME, jeffIcons, waitingOnMax } from "@/lib/jeff-icons";
+import { APP_NAME, appIcons, waitingOnOwner } from "@/lib/app-icons";
 import type { DueTodayOverview } from "@/lib/due-today";
 import { getDueMessages, getRecentNudges } from "@/lib/nudges";
 import { getAgentQueue, getAwaitingAgentJobCount, getBoard, getFutureSuggestions, getLatestBriefing, getLatestSltSummary } from "@/lib/tasks";
@@ -17,7 +17,7 @@ const loadBoard = cache(getBoard);
 const loadAwaitingJobs = cache(() => getAwaitingAgentJobCount().catch(() => null));
 const loadDueMessages = cache(() => getDueMessages().catch(() => []));
 
-// The tab shows the amber orb and "(3) JEFF" while something is waiting on
+// The tab shows the amber orb and "(3) CEO Manager" while something is waiting on
 // Max. Every Server Action revalidates "/", which re-renders this too, so it
 // follows the board with no polling.
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,8 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
     loadDueMessages(),
   ]);
   // Group messages due to send wait on Max too.
-  const count = (board ? waitingOnMax(board, awaitingJobs) : 0) + messages.length;
-  return count > 0 ? { title: `(${count}) ${APP_NAME}`, icons: jeffIcons("alert") } : {};
+  const count = (board ? waitingOnOwner(board, awaitingJobs) : 0) + messages.length;
+  return count > 0 ? { title: `(${count}) ${APP_NAME}`, icons: appIcons("alert") } : {};
 }
 
 export default async function Home({ searchParams }: PageProps<"/">) {
@@ -89,7 +89,7 @@ function SetupNotice({ title, children }: { title: string; children: React.React
   return (
     <main className="flex flex-1 items-center justify-center p-4">
       <div className="hud-panel max-w-md p-5 text-sm">
-        <p className="hud-label mb-2">JEFF · Setup</p>
+        <p className="hud-label mb-2">CEO Manager · Setup</p>
         <h1 className="mb-2 font-semibold">{title}</h1>
         <p className="text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:text-foreground">
           {children}

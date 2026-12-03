@@ -23,7 +23,7 @@ import { ukDate } from "@/lib/uk-time";
 const ITEMS_SHOWN = 6;
 
 const DRAFTED_BY: Record<NudgeDraft["draftedBy"], string> = {
-  claude: "Drafted by Jeff",
+  claude: "Drafted by Claude",
   rules: "Drafted by rules, Claude was unavailable",
   template: "Your regular wording",
 };

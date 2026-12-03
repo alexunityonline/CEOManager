@@ -3,7 +3,7 @@
 // - Cron endpoints (/api/cron/*) need `Authorization: Bearer <CRON_SECRET>`.
 //   Vercel Cron sends that header automatically when CRON_SECRET is set.
 // - The Claude connector (/api/mcp) skips the password and checks
-//   `Authorization: Bearer <JEFF_MCP_TOKEN>` in the route itself, so it
+//   `Authorization: Bearer <MCP_TOKEN>` in the route itself, so it
 //   can log refused attempts. OAuth discovery paths get a plain 404, so
 //   Claude never mistakes the sign-in page for an OAuth server.
 // - Everything else, pages, API routes and Server Action POSTs, needs the

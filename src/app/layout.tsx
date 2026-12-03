@@ -3,7 +3,7 @@ import { Geist, Manrope } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { APP_NAME, jeffIcons } from "@/lib/jeff-icons";
+import { APP_NAME, appIcons } from "@/lib/app-icons";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   applicationName: APP_NAME,
   // Idle by default. The home page swaps to the alert set while something
   // is waiting on Max.
-  icons: jeffIcons("idle"),
+  icons: appIcons("idle"),
 };
 
 export const viewport: Viewport = {

@@ -35,8 +35,8 @@ Max's personal operating system for Unity Online. See `CLAUDE.md` for the brief.
 
 ## Claude connector
 
-Jeff is a remote MCP server at `/api/mcp`, so Claude can add and manage cards by voice or chat. Tools: `add_card`, `list_cards`, `move_card`, `update_card`, `complete_card`, `get_today_summary`. Every call is logged to `mcp_calls`, and cards made this way show a "Claude" tag.
+CEO Manager is a remote MCP server at `/api/mcp`, so Claude can add and manage cards by voice or chat. Tools: `add_card`, `list_cards`, `move_card`, `update_card`, `complete_card`, `get_today_summary`. Every call is logged to `mcp_calls`, and cards made this way show a "Claude" tag.
 
-**Connect it.** In Claude, Settings > Connectors > Add custom connector. URL: `https://<app-url>/api/mcp`. Under Request headers add `Authorization` with the value `Bearer <JEFF_MCP_TOKEN>`, including the word Bearer. If the dialog has no Request headers section, header auth has not reached the account yet and the connector cannot connect. Claude Code takes the header directly: `claude mcp add --transport http jeff https://<app-url>/api/mcp --header "Authorization: Bearer <token>"`.
+**Connect it.** In Claude, Settings > Connectors > Add custom connector. URL: `https://<app-url>/api/mcp`. Under Request headers add `Authorization` with the value `Bearer <MCP_TOKEN>`, including the word Bearer. If the dialog has no Request headers section, header auth has not reached the account yet and the connector cannot connect. Claude Code takes the header directly: `claude mcp add --transport http ceo-manager https://<app-url>/api/mcp --header "Authorization: Bearer <token>"`.
 
-**Rotate the token.** Generate a new one (`node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`), set `JEFF_MCP_TOKEN` in Vercel (Settings > Environment Variables, Production) and in `.env`, redeploy, then edit the connector's Authorization header in Claude. The old token stops working as soon as the new deployment is live.
+**Rotate the token.** Generate a new one (`node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`), set `MCP_TOKEN` in Vercel (Settings > Environment Variables, Production) and in `.env`, redeploy, then edit the connector's Authorization header in Claude. The old token stops working as soon as the new deployment is live.

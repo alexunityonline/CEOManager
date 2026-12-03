@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { JeffWordmark } from "@/components/brand/jeff-logo";
+import { AppWordmark } from "@/components/brand/app-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { safeNextPath } from "@/lib/auth/gate";
 
-export const metadata: Metadata = { title: "Sign in · JEFF" };
+export const metadata: Metadata = { title: "Sign in · CEO Manager" };
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;
@@ -17,7 +17,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <form action="/api/login" method="post" className="hud-panel w-full max-w-xs space-y-4 p-5">
         <div className="flex flex-col items-center">
           <h1>
-            <JeffWordmark width={200} />
+            <AppWordmark width={200} />
           </h1>
           <p className="hud-label mt-2 text-[9px]">Performance command centre</p>
         </div>

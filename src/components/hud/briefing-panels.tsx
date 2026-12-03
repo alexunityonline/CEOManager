@@ -238,7 +238,7 @@ export function OverdueByPerson({
                       ? "Nobody is assigned, so there is no one to nudge"
                       : sentAt
                         ? `Nudged ${sentAt === "now" ? "just now" : `at ${sentTime.format(new Date(sentAt))}`}. Click to draft another.`
-                        : "Jeff drafts a Teams message for you to review"
+                        : "CEO Manager drafts a Teams message for you to review"
                   }
                   aria-label={`Draft a nudge to ${p.name}${sentAt ? ", already nudged" : ""}`}
                   className={cn(
