@@ -6,6 +6,7 @@ import type { PaidOverview } from "@/lib/briefings/paid-manager";
 import type { SeoOverview } from "@/lib/briefings/seo-manager";
 import { APP_NAME, appIcons, waitingOnOwner } from "@/lib/app-icons";
 import type { DueTodayOverview } from "@/lib/due-today";
+import { NUDGES_ENABLED } from "@/lib/features";
 import { getDueMessages, getRecentNudges } from "@/lib/nudges";
 import { getAgentQueue, getAwaitingAgentJobCount, getBoard, getFutureSuggestions, getLatestBriefing, getLatestSltSummary } from "@/lib/tasks";
 
@@ -25,9 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const [board, awaitingJobs, messages] = await Promise.all([
     loadBoard().catch(() => null),
     loadAwaitingJobs(),
-    loadDueMessages(),
+    NUDGES_ENABLED ? loadDueMessages() : Promise.resolve([]),
   ]);
-  // Group messages due to send wait on Alex too.
+  // Group messages due to send wait on Alex too (only when switched on).
   const count = (board ? waitingOnOwner(board, awaitingJobs) : 0) + messages.length;
   return count > 0 ? { title: `(${count}) ${APP_NAME}`, icons: appIcons("alert") } : {};
 }
@@ -57,8 +58,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     getLatestBriefing<PaidOverview>("paid_marketing_manager").catch(() => null),
     getLatestSltSummary().catch(() => null),
     getRecentNudges().catch(() => []),
-    loadDueMessages(),
-    getLatestBriefing<DueTodayOverview>("due_today").catch(() => null),
+    NUDGES_ENABLED ? loadDueMessages() : Promise.resolve([]),
+    NUDGES_ENABLED ? getLatestBriefing<DueTodayOverview>("due_today").catch(() => null) : Promise.resolve(null),
   ]);
 
   if (!result.ok) {

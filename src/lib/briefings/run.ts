@@ -26,7 +26,9 @@ function seoHeadline(o: SeoOverview): string {
 export async function runSeoManager(now = new Date()): Promise<DeliveryReport> {
   if (!isMondayConfigured()) throw new Error("MONDAY_API_TOKEN is not set.");
   const result = await runSeoManagerBriefing(now);
-  return deliverBriefing(result, scheduleSeverity(result.overview), seoHeadline(result.overview));
+  // Performance view only: signals and overview, no Inbox cards. The items
+  // are overdue work for the Performance team and would flood Alex's board.
+  return deliverBriefing(result, scheduleSeverity(result.overview), seoHeadline(result.overview), { cards: false });
 }
 
 function paidHeadline(o: PaidOverview): string {
@@ -50,7 +52,7 @@ function scheduleSeverity(o: { errors: string[]; schedule: { level: string } | n
 export async function runPaidManager(now = new Date()): Promise<DeliveryReport> {
   if (!isMondayConfigured()) throw new Error("MONDAY_API_TOKEN is not set.");
   const result = await runPaidManagerBriefing(now);
-  return deliverBriefing(result, scheduleSeverity(result.overview), paidHeadline(result.overview));
+  return deliverBriefing(result, scheduleSeverity(result.overview), paidHeadline(result.overview), { cards: false });
 }
 
 // ---- SLT Weekly Brief -------------------------------------------------

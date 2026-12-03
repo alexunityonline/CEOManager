@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { startNudge } from "@/app/nudge-actions";
+import { NUDGES_ENABLED } from "@/lib/features";
 import type { RagLevel } from "@/lib/briefings/common";
 import type { PaidOverview } from "@/lib/briefings/paid-manager";
 import type { SeoOverview } from "@/lib/briefings/seo-manager";
@@ -14,7 +15,7 @@ import { nudgeNames } from "@/lib/teams-link";
 import { addDays, shortUkDate, ukDate, ukMidnightUtc } from "@/lib/uk-time";
 import { cn } from "@/lib/utils";
 import { NudgeDialog, type NudgeTarget } from "./nudge-dialog";
-import { HeadingLink, SectionHeading } from "./section-heading";
+import { SectionHeading } from "./section-heading";
 
 export const LEVEL_TEXT: Record<RagLevel, string> = {
   green: "text-hud-ok",
@@ -48,14 +49,14 @@ type Chip = { name: string; value: number | null | undefined };
 
 type Shared = { inboxCount: number; onOpenBoard: () => void; nudges: SentNudge[]; className?: string };
 
-// Pulse of the SEO Manager briefing. The actionable half lands as cards
-// in Inbox.
+// Performance view: pulse of the SEO Manager briefing. Signals only, no
+// Inbox cards on this board.
 export function SeoPanel({ briefing, ...shared }: Shared & { briefing: LatestBriefing<SeoOverview> | null }) {
   const o = briefing?.overview;
   return (
     <PulsePanel
       id="seo-pulse"
-      title="SEO"
+      title="Performance · SEO"
       briefing="seo_manager"
       createdAt={briefing?.createdAt ?? null}
       overdueBy={o?.overdueByConsultant ?? null}
@@ -71,13 +72,13 @@ export function SeoPanel({ briefing, ...shared }: Shared & { briefing: LatestBri
   );
 }
 
-// Pulse of the Paid Marketing Manager briefing.
+// Performance view: pulse of the Paid Marketing Manager briefing.
 export function PaidPanel({ briefing, ...shared }: Shared & { briefing: LatestBriefing<PaidOverview> | null }) {
   const o = briefing?.overview;
   return (
     <PulsePanel
       id="paid-pulse"
-      title="Paid"
+      title="Performance · Paid"
       briefing="paid_marketing_manager"
       createdAt={briefing?.createdAt ?? null}
       overdueBy={o?.overdueByConsultant ?? null}
@@ -111,8 +112,6 @@ function PulsePanel({
   overdueBy,
   errors,
   chips,
-  inboxCount,
-  onOpenBoard,
   nudges,
   className,
 }: PanelProps) {
@@ -128,18 +127,9 @@ function PulsePanel({
         id={`${id}-heading`}
         title={title}
         detail={createdAt ? ranAt.format(new Date(createdAt)) : "manager briefing"}
-        aside={
-          createdAt && (
-            <HeadingLink onClick={onOpenBoard}>
-              {inboxCount} in Inbox · triage <ArrowRight className="inline size-3" />
-            </HeadingLink>
-          )
-        }
       />
       {createdAt === null ? (
-        <p className="text-sm text-hud-muted">
-          No briefing yet. It runs on weekdays between 06:00 and 07:00 and lands its actions in Inbox.
-        </p>
+        <p className="text-sm text-hud-muted">No briefing yet. It runs on weekdays between 06:00 and 07:00.</p>
       ) : (
         <div className="hud-panel flex flex-col gap-3 p-3">
           <dl className="grid grid-cols-4 gap-1.5">
@@ -169,8 +159,8 @@ function PulsePanel({
 }
 
 // Overdue workflow per person, most overdue first. Bars are relative to
-// the person with the most. Nudge drafts a Teams message for Max to read
-// and send himself.
+// the person with the most. The Nudge button only shows when nudges are
+// switched on (src/lib/features.ts).
 export function OverdueByPerson({
   people,
   briefing,
@@ -218,7 +208,10 @@ export function OverdueByPerson({
             return (
               <li
                 key={p.name}
-                className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2.5 border-b border-hud-line py-1.5 last:border-b-0"
+                className={cn(
+                  "grid items-center gap-2.5 border-b border-hud-line py-1.5 last:border-b-0",
+                  NUDGES_ENABLED ? "grid-cols-[minmax(0,1fr)_auto_auto]" : "grid-cols-[minmax(0,1fr)_auto]",
+                )}
               >
                 <span className="min-w-0">
                   <span className="block truncate text-[12px] font-medium" title={p.name}>
@@ -229,7 +222,7 @@ export function OverdueByPerson({
                   </span>
                 </span>
                 <span className="hud-display text-sm tabular-nums">{p.count}</span>
-                <button
+                {NUDGES_ENABLED && <button
                   type="button"
                   disabled={nobody || target !== null}
                   onClick={() => void nudge(p.name)}
@@ -249,7 +242,7 @@ export function OverdueByPerson({
                   )}
                 >
                   {sentAt ? "Nudged" : "Nudge"}
-                </button>
+                </button>}
               </li>
             );
           })}

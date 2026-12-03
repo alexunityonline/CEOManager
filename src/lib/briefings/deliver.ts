@@ -1,5 +1,5 @@
 // Writes a briefing into Supabase: one overview signal, one signal per
-// item, and an Inbox card per item.
+// item, and (unless cards is false) an Inbox card per item.
 //
 // Repeat rules for briefings (see decisions log 2026-09-28):
 // - Open card for the item: no new card. The card is bumped instead
@@ -37,6 +37,7 @@ export async function deliverBriefing<O extends { errors: string[] }>(
   result: BriefingResult<O>,
   overviewSeverity: Severity,
   headline: string,
+  opts: { cards?: boolean } = {},
 ): Promise<DeliveryReport> {
   const db = supabaseAdmin();
   const ownerId = await getOwnerId();
@@ -77,6 +78,7 @@ export async function deliverBriefing<O extends { errors: string[] }>(
     errors: [...result.overview.errors],
   };
   if (result.items.length === 0) return report;
+  const makeCards = opts.cards ?? true;
 
   // Signals first, so each card can link to the signal behind it.
   const signalIds = new Map<string, string>();
@@ -99,6 +101,9 @@ export async function deliverBriefing<O extends { errors: string[] }>(
     for (const row of data as { id: string; key: string }[]) signalIds.set(row.key, row.id);
     report.signals += batch.length;
   }
+
+  // Signal-only briefings stop here: no cards on the board.
+  if (!makeCards) return report;
 
   // The latest card for each item, open or closed.
   type Card = {

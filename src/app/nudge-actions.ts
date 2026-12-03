@@ -5,6 +5,7 @@
 // checks the signed-in user.
 
 import { revalidatePath } from "next/cache";
+import { NUDGES_ENABLED, NUDGES_OFF_MESSAGE } from "@/lib/features";
 import { runDueToday } from "@/lib/due-today";
 import {
   closeNudge,
@@ -27,6 +28,7 @@ function fail(error: string): { ok: false; error: string } {
 // Drafts a nudge for someone on a briefing's overdue list. The name must
 // be on the latest run, so nothing typed here reaches Claude.
 export async function startNudge(input: { briefing: string; name: string }): Promise<ActionResult<NudgeDraft>> {
+  if (!NUDGES_ENABLED) return fail(NUDGES_OFF_MESSAGE);
   if (!isNudgeBriefing(input.briefing)) return fail("Unknown briefing.");
   if (typeof input.name !== "string" || !input.name.trim() || input.name.length > 300) return fail("Unknown person.");
   try {
@@ -40,6 +42,7 @@ export async function startNudge(input: { briefing: string; name: string }): Pro
 
 // Opens a group message that is due, with its fixed wording, for review.
 export async function startMessage(input: { kind: string; team: string }): Promise<ActionResult<NudgeDraft>> {
+  if (!NUDGES_ENABLED) return fail(NUDGES_OFF_MESSAGE);
   if (!isMessageKind(input.kind) || !isMessageTeam(input.team)) return fail("Unknown message.");
   try {
     const draft = await draftMessage(input.kind, input.team);
@@ -52,6 +55,7 @@ export async function startMessage(input: { kind: string; team: string }): Promi
 
 // Pulls work due today from monday.com again, for the Refresh button.
 export async function refreshDueToday(): Promise<ActionResult<{ errors: number }>> {
+  if (!NUDGES_ENABLED) return fail(NUDGES_OFF_MESSAGE);
   try {
     const report = await runDueToday({ trigger: "manual" });
     revalidatePath("/");
@@ -62,8 +66,9 @@ export async function refreshDueToday(): Promise<ActionResult<{ errors: number }
   }
 }
 
-// Max opened the message in Teams. The wording he ended up with is kept.
+// Alex opened the message in Teams. The wording he ended up with is kept.
 export async function markNudgeSent(input: { id: string; body: string }): Promise<ActionResult> {
+  if (!NUDGES_ENABLED) return fail(NUDGES_OFF_MESSAGE);
   if (typeof input.id !== "string" || !UUID.test(input.id)) return fail("Unknown nudge.");
   const body = typeof input.body === "string" ? input.body.trim() : "";
   if (!body || body.length > MAX_NUDGE_CHARS) return fail("The message is empty or too long.");

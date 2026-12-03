@@ -20,14 +20,6 @@
     {
       "path": "/api/cron/slt-update",
       "schedule": "0 7 * * 1"
-    },
-    {
-      "path": "/api/cron/due-today",
-      "schedule": "0 13 * * 1-5"
-    },
-    {
-      "path": "/api/cron/due-today",
-      "schedule": "0 14 * * 1-5"
     }
   ]
 }

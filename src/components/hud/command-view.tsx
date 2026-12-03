@@ -17,6 +17,7 @@ import { AgentQueue } from "./agent-queue";
 import { PaidPanel, SeoPanel, SltPanel } from "./briefing-panels";
 import { KpiReadouts } from "./kpi-readouts";
 import { DueTodayPanel, MessagesPanel } from "./message-panels";
+import { NUDGES_ENABLED } from "@/lib/features";
 import { NextMoves, ruleMoves } from "./next-moves";
 import type { OrbState } from "./orb";
 import { OrbFooter, OrbStage } from "./orb-slot";
@@ -269,7 +270,7 @@ export function CommandView({ board, agentQueue, seoBriefing, paidBriefing, sltS
 
         {/* Right: team pulse and the SLT brief. */}
         <div className="contents lg:flex lg:min-h-0 lg:flex-col lg:gap-6 lg:overflow-y-auto lg:pl-1">
-          <MessagesPanel className="order-5 lg:order-none" messages={messages} />
+          {NUDGES_ENABLED && <MessagesPanel className="order-5 lg:order-none" messages={messages} />}
           <SeoPanel
             className="order-5 lg:order-none"
             briefing={seoBriefing}
@@ -284,7 +285,7 @@ export function CommandView({ board, agentQueue, seoBriefing, paidBriefing, sltS
             onOpenBoard={onOpenBoard}
             nudges={nudges}
           />
-          <DueTodayPanel className="order-6 lg:order-none" latest={dueToday} nudges={nudges} />
+          {NUDGES_ENABLED && <DueTodayPanel className="order-6 lg:order-none" latest={dueToday} nudges={nudges} />}
           <SltPanel className="order-8 lg:order-none" summary={sltSummary} />
         </div>
       </div>
