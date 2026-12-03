@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
-// The wordmark is outlined paths (Syne ExtraBold), so no font is loaded for
-// it. Size it by height or width only, never recolour or add effects.
-const WORDMARK_RATIO = 4475 / 806;
+// The Unity Online wordmark plus "CEO MANAGER" in Exo Bold, outlined, so no
+// font is loaded for it. Size it by height or width only, never recolour.
+const WORDMARK_RATIO = 474 / 47;
 
 type WordmarkProps = { height?: number; width?: number; className?: string };
 
@@ -22,7 +22,7 @@ export function AppWordmark({ height, width, className }: WordmarkProps) {
   );
 }
 
-// The orb, only where the wordmark will not fit.
+// The CM mark, only where the wordmark will not fit.
 export function AppMark({ size = 28, className }: { size?: number; className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
   return <img src="/brand/app-mark.svg" alt="CEO Manager" width={size} height={size} className={className} />;

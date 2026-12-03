@@ -13,13 +13,24 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const failed = params.error === "1";
 
   return (
-    <main className="flex flex-1 items-center justify-center p-4">
-      <form action="/api/login" method="post" className="hud-panel w-full max-w-xs space-y-4 p-5">
-        <div className="flex flex-col items-center">
+    <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-[var(--brand-ink)] p-4">
+      {/* eslint-disable-next-line @next/next/no-img-element -- decorative brand pattern */}
+      <img
+        src="/brand/unity-pattern-dark.jpg"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 size-full object-cover opacity-25"
+      />
+      <form
+        action="/api/login"
+        method="post"
+        className="relative w-full max-w-sm space-y-5 rounded-2xl border border-hud-line bg-hud-panel-2 p-8 shadow-xl"
+      >
+        <div>
           <h1>
-            <AppWordmark width={200} />
+            <AppWordmark width={260} />
           </h1>
-          <p className="hud-label mt-2 text-[9px]">Performance command centre</p>
+          <p className="mt-3 text-sm text-hud-muted">Sign in to your dashboard.</p>
         </div>
         <input type="hidden" name="next" value={next} />
         <div className="space-y-2">
@@ -40,7 +51,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
             </p>
           )}
         </div>
-        <Button type="submit" className="w-full">
+        <Button type="submit" size="lg" className="w-full">
           Sign in
         </Button>
       </form>

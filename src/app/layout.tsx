@@ -1,36 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Manrope } from "next/font/google";
+import "@fontsource/exo/600.css";
+import "@fontsource/exo/700.css";
+import "@fontsource/exo/800.css";
+import "@fontsource/open-sans/400.css";
+import "@fontsource/open-sans/600.css";
+import "@fontsource/open-sans/700.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_NAME, appIcons } from "@/lib/app-icons";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-sans",
-  subsets: ["latin"],
-});
-
-// Friendly rounded face for section labels, the product name, the clock
-// and big numbers. Has tabular figures, so the clock does not jitter.
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-});
+// Unity Online Design System type: Exo for display, Open Sans for text.
 
 export const metadata: Metadata = {
   title: APP_NAME,
-  description: "Max's personal operating system for Unity Online",
+  description: "Alex Pattenden's operating system for Unity Online",
   applicationName: APP_NAME,
   // Idle by default. The home page swaps to the alert set while something
-  // is waiting on Max.
+  // is waiting on Alex.
   icons: appIcons("idle"),
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050714",
+  themeColor: "#13002E",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -38,10 +33,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-GB"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${manrope.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <body className="flex min-h-full flex-col">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <TooltipProvider>{children}</TooltipProvider>
           <Toaster position="bottom-right" />
         </ThemeProvider>

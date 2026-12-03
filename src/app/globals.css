@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-heading: var(--font-sans);
-  --font-display: var(--font-manrope);
+  --font-sans: "Open Sans", system-ui, sans-serif;
+  --font-heading: "Exo", "Open Sans", sans-serif;
+  --font-display: "Exo", "Open Sans", sans-serif;
   --color-hud-bg: var(--hud-bg);
   --color-hud-panel: var(--hud-panel);
   --color-hud-panel-2: var(--hud-panel-2);
@@ -69,18 +69,21 @@
  * Dark is the default. Light is a warm paper variant of the same theme.
  */
 :root {
-  --hud-bg: oklch(0.14 0.008 290);
-  --hud-panel: oklch(0.17 0.01 290);
-  --hud-panel-2: oklch(0.2 0.012 290);
-  --hud-line: oklch(0.93 0.02 290 / 9%);
-  --hud-line-strong: oklch(0.93 0.02 290 / 17%);
-  --hud-text: oklch(0.94 0.008 290);
-  --hud-muted: oklch(0.69 0.015 290);
-  --hud-faint: oklch(0.51 0.015 290);
-  --hud-accent: oklch(0.66 0.22 293); /* Unity Online brand purple */
-  --hud-accent-ink: oklch(0.99 0 0);
-  --hud-glow: oklch(0.66 0.22 293 / 40%);
-  --hud-grid: oklch(0.66 0.22 293 / 16%);
+  --brand-ink: #13002E;
+  /* Unity Online Design System, dark: brand ink #13002E, accent #6001E5
+     lifted to #7B2BFF so it reads on the dark ground. */
+  --hud-bg: #0E0022;
+  --hud-panel: #160433;
+  --hud-panel-2: #1E0944;
+  --hud-line: rgb(222 199 255 / 10%);
+  --hud-line-strong: rgb(222 199 255 / 18%);
+  --hud-text: #F6F2FF;
+  --hud-muted: #BFB3D6;
+  --hud-faint: #8A7FA3;
+  --hud-accent: #7B2BFF;
+  --hud-accent-ink: #FFFFFF;
+  --hud-glow: rgb(123 43 255 / 40%);
+  --hud-grid: rgb(123 43 255 / 16%);
   --hud-ok: oklch(0.78 0.13 150);
   --hud-danger: oklch(0.7 0.18 27);
   --hud-info: oklch(0.76 0.1 230);
@@ -109,7 +112,7 @@
   --chart-3: var(--hud-ok);
   --chart-4: var(--hud-amber);
   --chart-5: var(--hud-muted);
-  --radius: 0.3rem;
+  --radius: 0.5rem;
   --sidebar: var(--hud-panel);
   --sidebar-foreground: var(--hud-text);
   --sidebar-primary: var(--hud-accent);
@@ -122,20 +125,21 @@
 }
 
 .light {
-  --hud-bg: oklch(0.97 0.006 290);
-  --hud-panel: oklch(0.985 0.004 290);
-  --hud-panel-2: oklch(1 0 0);
-  --hud-line: oklch(0.25 0.03 290 / 11%);
-  --hud-line-strong: oklch(0.25 0.03 290 / 20%);
-  --hud-text: oklch(0.2 0.015 290);
-  --hud-muted: oklch(0.45 0.02 290);
-  --hud-faint: oklch(0.58 0.02 290);
-  --hud-accent: oklch(0.491 0.27 292.581);
-  --hud-accent-ink: oklch(0.99 0 0);
-  --hud-glow: oklch(0.491 0.27 292.581 / 22%);
-  --hud-grid: oklch(0.491 0.27 292.581 / 12%);
-  --hud-ok: oklch(0.55 0.13 150);
-  --hud-danger: oklch(0.55 0.2 27);
+  /* Unity Online Design System, light: the same tokens as the client portal. */
+  --hud-bg: #F6F5F9;
+  --hud-panel: #FAFAFD;
+  --hud-panel-2: #FFFFFF;
+  --hud-line: rgb(19 0 46 / 10%);
+  --hud-line-strong: rgb(19 0 46 / 18%);
+  --hud-text: #171524;
+  --hud-muted: #42414B;
+  --hud-faint: #6F6D76;
+  --hud-accent: #6001E5;
+  --hud-accent-ink: #FFFFFF;
+  --hud-glow: rgb(96 1 229 / 22%);
+  --hud-grid: rgb(96 1 229 / 10%);
+  --hud-ok: #0B7D52;
+  --hud-danger: #D40001;
   --hud-info: oklch(0.52 0.12 235);
   --hud-amber: oklch(0.6 0.13 62);
   color-scheme: light;
@@ -233,7 +237,7 @@
 
 /*
  * SLT brief: Meeting mode and print. A clean light layout for screen
- * sharing in the SLT, with Unity purple #7c3aed as the accent. It only
+ * sharing in the SLT, with Unity purple #6001E5 as the accent. It only
  * swaps the HUD tokens, so every component keeps working unchanged.
  * The print block repeats the tokens because a media query cannot reuse
  * a class.
@@ -247,9 +251,9 @@
   --hud-text: oklch(0.2 0.015 290);
   --hud-muted: oklch(0.42 0.02 290);
   --hud-faint: oklch(0.56 0.02 290);
-  --hud-accent: #7c3aed;
+  --hud-accent: #6001E5;
   --hud-accent-ink: oklch(1 0 0);
-  --hud-glow: rgb(124 58 237 / 20%);
+  --hud-glow: rgb(96 1 229 / 20%);
   --hud-ok: oklch(0.52 0.13 150);
   --hud-danger: oklch(0.53 0.2 27);
   --hud-info: oklch(0.5 0.12 235);
@@ -271,7 +275,7 @@
     --hud-text: oklch(0.15 0.015 290);
     --hud-muted: oklch(0.38 0.02 290);
     --hud-faint: oklch(0.5 0.02 290);
-    --hud-accent: #7c3aed;
+    --hud-accent: #6001E5;
     --hud-accent-ink: oklch(1 0 0);
     --hud-ok: oklch(0.48 0.13 150);
     --hud-danger: oklch(0.5 0.2 27);
