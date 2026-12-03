@@ -161,29 +161,28 @@ export function NextMoves({ moves, className }: { moves: Move[]; className?: str
       <SectionHeading
         id="moves-heading"
         title="Next moves"
-        detail="by rules"
-        aside={<span className="hud-sample shrink-0">Ranking · coming soon</span>}
+        detail="suggested from your board and briefings"
       />
       {moves.length === 0 ? (
-        <p className="text-sm text-hud-muted">Nothing pressing. Inbox is clear and the teams are on schedule.</p>
+        <p className="hud-panel px-5 py-4 text-sm text-hud-muted">Nothing pressing. Inbox is clear and the teams are on schedule.</p>
       ) : (
         <ol className="flex flex-col gap-1.5">
           {moves.map((m, i) => (
             <li
               key={m.key}
-              className="grid grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-2.5 rounded-sm border border-hud-line bg-hud-panel/70 py-2 pr-2 pl-3"
+              className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-hud-line bg-hud-panel-2 shadow-[var(--shadow-sm)] py-3 pr-3 pl-4"
             >
-              <span className="hud-display text-base text-hud-accent">{String(i + 1).padStart(2, "0")}</span>
+              <span className="hud-display flex size-7 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--hud-accent)_10%,transparent)] text-[13px] text-hud-accent">{i + 1}</span>
               <span className="min-w-0">
-                <span className="block text-sm leading-5 font-semibold break-words">{m.title}</span>
-                {m.detail && <span className="block text-[11px] text-hud-muted">{m.detail}</span>}
+                <span className="block text-[15px] leading-6 font-semibold break-words">{m.title}</span>
+                {m.detail && <span className="block text-[13px] text-hud-muted">{m.detail}</span>}
               </span>
               <button
                 type="button"
                 onClick={m.onAct}
                 className={cn(
-                  "hud-label min-h-8 rounded-sm border border-hud-line-strong px-2.5 text-[9px] text-hud-text transition-colors",
-                  "hover:border-hud-accent/60 hover:text-hud-accent",
+                  "min-h-8 rounded-lg border border-hud-line-strong bg-hud-panel-2 px-3 text-[13px] font-semibold text-hud-text transition-colors",
+                  "hover:border-hud-accent hover:text-hud-accent",
                 )}
               >
                 {m.cta}

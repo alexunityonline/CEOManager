@@ -440,17 +440,17 @@ export function Board({ initial, kind }: { initial: BoardData; kind: BoardKind }
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center justify-between gap-3 border-b border-hud-line px-4 py-2">
-        <h1 className="hud-label text-hud-accent">
-          {BOARD_NAMES[kind]} <span className="text-hud-faint">·</span>{" "}
-          <span className="text-hud-muted tabular-nums">{openCount} open</span>
+      <div className="flex items-center justify-between gap-3 px-4 pt-5 pb-1 sm:px-6 lg:px-8">
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-hud-text">
+          {BOARD_NAMES[kind]}{" "}
+          <span className="ml-1 font-sans text-sm font-normal text-hud-faint tabular-nums">{openCount} open</span>
         </h1>
         <div className="flex items-center gap-3">
           {kind === "future" && staleCards.length > 0 && (
             <button
               type="button"
               onClick={() => setReviewing(true)}
-              className="hud-label rounded-sm border border-hud-line px-1.5 py-0.5 text-[9px] text-hud-amber hover:border-hud-amber/60"
+              className="hud-label rounded-sm border border-hud-line px-1.5 py-0.5 text-hud-amber hover:border-hud-amber/60"
               title={`Future cards untouched for ${STALE_DAYS} days or more`}
             >
               Review {staleCards.length} stale
@@ -458,7 +458,7 @@ export function Board({ initial, kind }: { initial: BoardData; kind: BoardKind }
           )}
           <div className="flex items-center gap-2">
           <Switch id="show-completed" checked={showCompleted} onCheckedChange={setShowCompleted} />
-          <Label htmlFor="show-completed" className="hud-label text-[9px] font-normal">
+          <Label htmlFor="show-completed" className="text-sm font-semibold text-hud-muted">
             Show completed
           </Label>
           </div>
@@ -474,7 +474,7 @@ export function Board({ initial, kind }: { initial: BoardData; kind: BoardKind }
         onDragEnd={handleDragEnd}
         onDragCancel={handleDragCancel}
       >
-        <main className="flex min-h-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto p-3 sm:snap-none">
+        <main className="flex min-h-0 flex-1 snap-x snap-mandatory gap-4 overflow-x-auto px-4 py-4 sm:snap-none sm:px-6 lg:px-8">
           {visibleLists.map((l, i) => (
             <BoardColumn
               key={l.id}

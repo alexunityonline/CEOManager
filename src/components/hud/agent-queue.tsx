@@ -44,11 +44,11 @@ export function AgentQueue({ queue, className }: Props) {
       {queue === null ? (
         <p className="text-sm text-hud-muted">Could not load the agent queue.</p>
       ) : jobs.length === 0 ? (
-        <p className="text-sm text-hud-muted">Nothing waiting. Tag a card Unity bot to queue a job.</p>
+        <p className="hud-panel px-5 py-4 text-sm text-hud-muted">Nothing waiting. Tag a card Unity bot to queue a job.</p>
       ) : (
         <>
           {!anyPlanned && (
-            <p className="mb-2 flex items-center gap-2 text-[11px] text-hud-muted">
+            <p className="mb-2 flex items-center gap-2 text-[13px] text-hud-muted">
               <span className="hud-sample">Planning · coming soon</span>
               Jobs wait here until the agent writes a plan.
             </p>
@@ -59,12 +59,12 @@ export function AgentQueue({ queue, className }: Props) {
               return (
                 <li
                   key={job.id}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2.5 rounded-sm border border-hud-line bg-hud-panel/70 py-2 pr-2 pl-3"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2.5 rounded-xl border border-hud-line bg-hud-panel-2 shadow-[var(--shadow-sm)] py-3 pr-3 pl-4"
                 >
                   <div className="min-w-0">
-                    <p className="hud-label text-[9px] text-hud-accent">{job.agent.replace(/_/g, " ")}</p>
+                    <p className="hud-label text-hud-accent">{job.agent.replace(/_/g, " ")}</p>
                     <p className="text-sm leading-5 break-words">{job.taskTitle}</p>
-                    <p className="text-[11px] text-hud-muted">{planned ? (job.planSummary ?? "Plan ready") : "No plan yet"}</p>
+                    <p className="text-[13px] text-hud-muted">{planned ? (job.planSummary ?? "Plan ready") : "No plan yet"}</p>
                   </div>
                   <div className="flex gap-1">
                     <button
@@ -73,7 +73,7 @@ export function AgentQueue({ queue, className }: Props) {
                       onClick={() => void review(job, "rejected")}
                       aria-label={`Reject the plan for ${job.taskTitle}`}
                       title={planned ? "Reject plan" : "No plan to review yet"}
-                      className="flex size-8 items-center justify-center rounded-sm border border-hud-line-strong text-hud-muted transition-colors hover:text-hud-text disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex size-8 items-center justify-center rounded-lg border border-hud-line-strong text-hud-muted transition-colors hover:text-hud-text disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <X className="size-4" />
                     </button>
@@ -83,7 +83,7 @@ export function AgentQueue({ queue, className }: Props) {
                       onClick={() => void review(job, "approved")}
                       aria-label={`Approve the plan for ${job.taskTitle}`}
                       title={planned ? "Approve plan" : "No plan to approve yet"}
-                      className="flex size-8 items-center justify-center rounded-sm bg-hud-accent text-[var(--hud-accent-ink)] transition-shadow hover:shadow-[0_0_16px_-4px_var(--hud-glow)] disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex size-8 items-center justify-center rounded-lg bg-hud-accent text-[var(--hud-accent-ink)] transition-shadow hover:shadow-[0_0_16px_-4px_var(--hud-glow)] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Check className="size-4" />
                     </button>
@@ -92,7 +92,7 @@ export function AgentQueue({ queue, className }: Props) {
               );
             })}
           </ul>
-          {total > jobs.length && <p className="mt-1.5 text-[11px] text-hud-muted">+ {total - jobs.length} more waiting</p>}
+          {total > jobs.length && <p className="mt-1.5 text-[13px] text-hud-muted">+ {total - jobs.length} more waiting</p>}
         </>
       )}
     </section>

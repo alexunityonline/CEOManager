@@ -59,9 +59,9 @@ export function FutureSuggestions({ suggestions, listNames, className }: Props) 
           {visible.map((task) => {
             const effort = task.effort ? EFFORTS.find((e) => e.id === task.effort)?.name : null;
             return (
-              <li key={task.id} className="rounded-sm border border-hud-line bg-hud-panel/70 px-3 py-2">
+              <li key={task.id} className="rounded-xl border border-hud-line bg-hud-panel-2 shadow-[var(--shadow-sm)] px-3 py-2">
                 <p className="text-sm leading-5 break-words">{task.title}</p>
-                <p className="mt-0.5 text-[11px] text-hud-muted">
+                <p className="mt-0.5 text-[13px] text-hud-muted">
                   {[listNames[task.list_id], effort].filter(Boolean).join(" · ")}
                 </p>
                 <div className="mt-1.5 flex flex-wrap gap-1">
@@ -118,7 +118,7 @@ function SuggestionButton({
       type="button"
       title={title}
       onClick={onClick}
-      className="hud-label inline-flex items-center gap-1 rounded-sm border border-hud-line px-1.5 py-0.5 text-[9px] transition-colors hover:border-hud-accent/50 hover:text-hud-accent"
+      className="inline-flex items-center gap-1 rounded-lg border border-hud-line px-2 py-1 text-xs font-semibold text-hud-muted transition-colors hover:border-hud-accent/50 hover:text-hud-accent"
     >
       <Icon className="size-3" aria-hidden="true" />
       {label}

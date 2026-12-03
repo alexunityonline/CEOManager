@@ -105,10 +105,10 @@ function Delta({ r }: { r: MetricRow }) {
 
 function DepartmentTable({ d, read }: { d: DepartmentBlock; read: string | null }) {
   return (
-    <div className="min-w-0 rounded-sm border border-hud-line bg-hud-panel/70 p-3">
+    <div className="min-w-0 rounded-xl border border-hud-line bg-hud-panel-2 shadow-[var(--shadow-sm)] p-3">
       <div className="flex items-baseline justify-between gap-2">
         <h3 className="hud-display text-base text-hud-text">{d.title}</h3>
-        <span className="hud-label text-[9px]">{d.latestWeek ? `w/e ${shortUkDate(d.latestWeek)}` : "no weeks"}</span>
+        <span className="hud-label">{d.latestWeek ? `w/e ${shortUkDate(d.latestWeek)}` : "no weeks"}</span>
       </div>
       {read && <p className="mt-1 text-[13px] leading-5 text-hud-muted">{read}</p>}
       <div className="mt-2 overflow-x-auto">
@@ -174,7 +174,7 @@ export function Wins({ o }: { o: SltOverview }) {
   return (
     <div className="space-y-3 text-sm">
       <div>
-        <h3 className="hud-label mb-1 text-[9px]">Risks closed</h3>
+        <h3 className="hud-label mb-1">Risks closed</h3>
         {o.closedRisks === null ? (
           <Muted>No earlier week stored yet, so closed risks start from next week&apos;s brief.</Muted>
         ) : o.closedRisks.length === 0 ? (
@@ -184,7 +184,7 @@ export function Wins({ o }: { o: SltOverview }) {
         )}
       </div>
       <div>
-        <h3 className="hud-label mb-1 text-[9px]">Onboards completed</h3>
+        <h3 className="hud-label mb-1">Onboards completed</h3>
         {!done ? (
           <Muted>{UNAVAILABLE}</Muted>
         ) : done.length === 0 ? (
@@ -195,7 +195,7 @@ export function Wins({ o }: { o: SltOverview }) {
       </div>
       {goodMoves.length > 0 && (
         <div>
-          <h3 className="hud-label mb-1 text-[9px]">Metrics moving the right way</h3>
+          <h3 className="hud-label mb-1">Metrics moving the right way</h3>
           <Bullets items={goodMoves} />
         </div>
       )}
@@ -267,7 +267,7 @@ function RiskTable({ risks }: { risks: Risk[] }) {
                       </span>
                     )}
                     {(r.sltReasons.length > 0 || r.multiDepartment) && (
-                      <span className="mt-1 block text-[11px] text-hud-muted">
+                      <span className="mt-1 block text-[13px] text-hud-muted">
                         {[...r.sltReasons, r.multiDepartment].filter(Boolean).join(" · ")}
                       </span>
                     )}
@@ -307,11 +307,11 @@ export function Risks({ o }: { o: SltOverview }) {
   return (
     <div className="space-y-5">
       <div>
-        <h3 className="hud-label mb-2 text-[9px]">4a. Needs SLT involvement · {slt.length}</h3>
+        <h3 className="hud-label mb-2">4a. Needs SLT involvement · {slt.length}</h3>
         {slt.length ? <RiskTable risks={slt} /> : <Muted>None this week.</Muted>}
       </div>
       <div className="space-y-4">
-        <h3 className="hud-label text-[9px]">4b. By stakeholder</h3>
+        <h3 className="hud-label">4b. By stakeholder</h3>
         {byStakeholder.size === 0 && <Muted>Every open risk is in 4a.</Muted>}
         {(Object.keys(STAKEHOLDER_NAMES) as Stakeholder[])
           .filter((s) => byStakeholder.has(s))
@@ -363,7 +363,7 @@ function BlockerList({ items }: { items: Blocker[] }) {
         <button
           type="button"
           onClick={() => setAll((v) => !v)}
-          className="slt-no-print hud-label mt-1 text-[9px] hover:text-hud-accent"
+          className="slt-no-print hud-label mt-1 hover:text-hud-accent"
         >
           {all ? "Show fewer" : `Show all ${items.length}`}
         </button>
@@ -382,7 +382,7 @@ export function Blockers({ o }: { o: SltOverview }) {
         if (kind === "task") items.sort((a, z) => (a.deadline ?? "").localeCompare(z.deadline ?? ""));
         return (
           <div key={kind}>
-            <h3 className="hud-label mb-1 text-[9px]">
+            <h3 className="hud-label mb-1">
               {title} · {items.length}
             </h3>
             {items.length ? <BlockerList items={items} /> : <Muted>None.</Muted>}
@@ -402,7 +402,7 @@ export function Onboarding({ o }: { o: SltOverview }) {
     <div className="space-y-4">
       <dl className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-8">
         {ob.groups.map((g) => (
-          <div key={g.id} className="rounded-sm border border-hud-line bg-hud-panel/70 px-2 py-2 text-center">
+          <div key={g.id} className="rounded-xl border border-hud-line bg-hud-panel-2 shadow-[var(--shadow-sm)] px-2 py-2 text-center">
             <dd className={cn("hud-display text-2xl leading-none", g.count ? "text-hud-text" : "text-hud-faint")}>{g.count}</dd>
             <dt className="mt-1 text-[10px] leading-tight text-hud-muted">{g.title}</dt>
           </div>
@@ -414,7 +414,7 @@ export function Onboarding({ o }: { o: SltOverview }) {
       </dl>
       <div className="grid gap-4 text-sm md:grid-cols-2">
         <div>
-          <h3 className="hud-label mb-1 text-[9px]">Completed last week · {ob.completedLastWeek.length}</h3>
+          <h3 className="hud-label mb-1">Completed last week · {ob.completedLastWeek.length}</h3>
           {ob.completedLastWeek.length ? (
             <Bullets items={ob.completedLastWeek.map((c) => c.name)} />
           ) : (
@@ -422,7 +422,7 @@ export function Onboarding({ o }: { o: SltOverview }) {
           )}
         </div>
         <div>
-          <h3 className="hud-label mb-1 text-[9px]">Churn and at risk · {ob.churn.length}</h3>
+          <h3 className="hud-label mb-1">Churn and at risk · {ob.churn.length}</h3>
           {ob.churn.length ? (
             <ul className="space-y-1 text-[13px]">
               {ob.churn.map((c) => (
@@ -463,7 +463,7 @@ export function WeekAhead({ o }: { o: SltOverview }) {
       )}
       {items && (
         <details className="slt-no-print text-[13px]" open={!o.ai}>
-          <summary className="hud-label cursor-pointer text-[9px] hover:text-hud-accent">
+          <summary className="hud-label cursor-pointer hover:text-hud-accent">
             Scheduled this week · {items.filter((i) => i.team === "paid").length} Paid, {items.filter((i) => i.team === "seo").length} SEO ·{" "}
             {items.filter((i) => i.riskClient).length} on open-risk clients
           </summary>
@@ -526,7 +526,7 @@ export function Footer({ o }: { o: SltOverview }) {
         </p>
       )}
       <div>
-        <h3 className="hud-label mb-1 text-[9px]">Data hygiene</h3>
+        <h3 className="hud-label mb-1">Data hygiene</h3>
         {o.hygiene.length ? (
           <ul className="list-disc space-y-0.5 pl-5">
             {o.hygiene.map((h, i) => (

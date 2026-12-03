@@ -31,7 +31,7 @@ export function OrbStage({ state, children }: { state: OrbState; children?: Reac
 
   return (
     <div className="relative flex h-full min-h-0 flex-col items-center">
-      <p className="hud-label flex items-center gap-2 pt-1 text-[9px]">
+      <p className="hud-label flex items-center gap-2 pt-1">
         <span className="inline-block size-1.5 rounded-full bg-hud-accent shadow-[0_0_8px_var(--hud-glow)]" />
         Core · <span className="text-hud-text">{state}</span>
       </p>
@@ -61,7 +61,7 @@ export function OrbFooter({ state, onPreview }: { state: OrbState; onPreview: (s
             onClick={() => onPreview(s)}
             aria-pressed={s === state}
             className={cn(
-              "hud-label rounded-sm border px-2 py-0.5 text-[9px] transition-colors",
+              "hud-label rounded-sm border px-2 py-0.5 transition-colors",
               s === state
                 ? "hud-glow text-hud-text"
                 : "border-transparent text-hud-faint hover:text-hud-muted",

@@ -53,8 +53,8 @@ export function TaskCardView({
   return (
     <div
       className={cn(
-        "group flex gap-2 rounded-sm border border-hud-line bg-hud-panel-2 px-2.5 py-2 text-card-foreground transition-[border-color,box-shadow]",
-        "hover:border-hud-accent/40 hover:shadow-[0_0_14px_-6px_var(--hud-glow)] focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none",
+        "group flex gap-2.5 rounded-xl border border-hud-line bg-hud-panel-2 px-3 py-2.5 text-card-foreground shadow-[var(--shadow-sm)] transition-[border-color,box-shadow]",
+        "hover:border-hud-accent/50 hover:shadow-[var(--shadow-md)] focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none",
         done && "opacity-60",
         className,
       )}
@@ -75,12 +75,12 @@ export function TaskCardView({
         onCheckedChange={(checked) => onToggleComplete?.(task, checked === true)}
       />
       <div className="min-w-0 flex-1">
-        <p className={cn("text-sm leading-5 break-words", done && "line-through")}>{task.title}</p>
+        <p className={cn("text-sm leading-5 font-semibold break-words", done && "line-through")}>{task.title}</p>
         {hasMeta && (
           <div className="mt-1 flex flex-wrap items-center gap-1">
             {task.resurfaced_at && (
               <span
-                className="hud-label inline-flex items-center gap-0.5 rounded-sm border border-hud-accent/40 px-1 text-[9px] text-hud-accent"
+                className="inline-flex items-center gap-1 rounded-full bg-hud-accent/10 px-2 text-[11px] font-semibold text-hud-accent"
                 title="Came back from the Future board"
               >
                 <History className="size-2.5" aria-hidden="true" />
@@ -88,19 +88,19 @@ export function TaskCardView({
               </span>
             )}
             {fromClaude && (
-              <span className="hud-label rounded-sm border border-hud-line px-1 text-[9px]" title="Added through the Claude connector">
+              <span className="rounded-full bg-hud-panel px-2 text-[11px] font-semibold text-hud-muted" title="Added through the Claude connector">
                 Claude
               </span>
             )}
             {briefing && (
-              <span className="hud-label rounded-sm border border-hud-line px-1 text-[9px]" title={task.source === "paste" ? `Pasted from the ${briefing} briefing` : `From the ${briefing} briefing`}>
+              <span className="rounded-full bg-hud-panel px-2 text-[11px] font-semibold text-hud-muted" title={task.source === "paste" ? `Pasted from the ${briefing} briefing` : `From the ${briefing} briefing`}>
                 {briefing}
               </span>
             )}
             {task.tags.map((tag) => (
               <span
                 key={tag}
-                className="hud-label max-w-40 truncate rounded-sm border border-hud-line px-1 text-[9px] text-hud-muted"
+                className="max-w-40 truncate rounded-full bg-hud-panel px-2 text-[11px] font-semibold text-hud-muted"
                 title={`Pasted under "${tag}"`}
               >
                 {tag}
@@ -108,7 +108,7 @@ export function TaskCardView({
             ))}
             {similarTitle && (
               <span
-                className="hud-label inline-flex items-center gap-0.5 rounded-sm border border-hud-amber/40 px-1 text-[9px] text-hud-amber"
+                className="inline-flex items-center gap-1 rounded-full bg-hud-amber/10 px-2 text-[11px] font-semibold text-hud-amber"
                 title={`Looks like an open card: ${similarTitle}`}
               >
                 <Copy className="size-2.5" aria-hidden="true" />
@@ -118,9 +118,9 @@ export function TaskCardView({
             {task.labels.map((l) => (
               <LabelChip key={l} id={l} />
             ))}
-            {clientName && <span className="text-[11px] text-hud-muted">{clientName}</span>}
+            {clientName && <span className="text-[13px] text-hud-muted">{clientName}</span>}
             {task.team_member && (
-              <span className="inline-flex items-center gap-0.5 text-[11px] text-hud-muted">
+              <span className="inline-flex items-center gap-0.5 text-[13px] text-hud-muted">
                 <UserRound className="size-3" aria-hidden="true" />
                 {task.team_member}
               </span>
@@ -135,7 +135,7 @@ export function TaskCardView({
               </span>
             )}
             {effort && (
-              <span className="inline-flex items-center gap-0.5 text-[11px] text-hud-muted" title="Effort">
+              <span className="inline-flex items-center gap-0.5 text-[13px] text-hud-muted" title="Effort">
                 <Timer className="size-3" aria-hidden="true" />
                 {effort}
               </span>
@@ -152,7 +152,7 @@ export function TaskCardView({
             )}
             {task.resurface_at && (
               <span
-                className="inline-flex items-center gap-0.5 text-[11px] text-hud-muted"
+                className="inline-flex items-center gap-0.5 text-[13px] text-hud-muted"
                 title="Comes back to Inbox on this day"
               >
                 <CalendarClock className="size-3" aria-hidden="true" />

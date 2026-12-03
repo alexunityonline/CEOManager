@@ -69,7 +69,7 @@ export function SltBrief({ runs, brief, initialMeeting }: Props) {
     <div className={cn("slt-brief min-h-dvh bg-hud-bg text-hud-text", meeting && "slt-meeting")}>
       <header className="slt-no-print sticky top-0 z-10 border-b border-hud-line bg-hud-bg/90 backdrop-blur">
         <div className={cn("mx-auto flex flex-wrap items-center gap-2 px-4 py-2", meeting ? "max-w-[900px]" : "max-w-6xl")}>
-          <Link href="/" className="hud-label flex items-center gap-1 text-[10px] hover:text-hud-accent">
+          <Link href="/" className="hud-label flex items-center gap-1 hover:text-hud-accent">
             <ArrowLeft className="size-3.5" />
             Command
           </Link>
@@ -80,7 +80,7 @@ export function SltBrief({ runs, brief, initialMeeting }: Props) {
               value={brief?.id ?? ""}
               onChange={(e) => pickRun(e.target.value)}
               disabled={runs.length === 0}
-              className="h-8 max-w-[62vw] min-w-0 rounded-sm border border-hud-line-strong bg-hud-panel px-2 text-[13px] text-hud-text sm:max-w-none"
+              className="h-8 max-w-[62vw] min-w-0 rounded-lg border border-hud-line-strong bg-hud-panel px-2 text-[13px] text-hud-text sm:max-w-none"
             >
               {runs.length === 0 && <option value="">No runs yet</option>}
               {runs.map((r) => (
@@ -114,7 +114,7 @@ export function SltBrief({ runs, brief, initialMeeting }: Props) {
         ) : (
           <>
             <div>
-              <p className="hud-label text-[10px] text-hud-accent">SLT weekly brief</p>
+              <p className="hud-label text-hud-accent">SLT weekly brief</p>
               <h1 className="hud-display mt-1 text-2xl sm:text-3xl">Week of {shortUkDate(o.weekOf)}</h1>
               <p className="mt-1 text-[13px] text-hud-muted">
                 Monday 09:00 · CEO, Head of Sales, Head of Design &amp; Development, Head of Client Services &amp; Operations, Head

@@ -82,9 +82,9 @@ export function BoardColumn({
   return (
     <section
       aria-label={list.name}
-      className="hud-panel flex max-h-full w-[85vw] shrink-0 snap-start flex-col sm:w-72 xl:w-auto xl:min-w-60 xl:flex-1"
+      className="flex max-h-full w-[85vw] shrink-0 snap-start flex-col rounded-2xl bg-[color-mix(in_oklab,var(--hud-text)_4%,transparent)] sm:w-72 xl:w-auto xl:min-w-60 xl:flex-1"
     >
-      <header className="flex items-center justify-between gap-1 pt-1.5 pr-1 pb-1 pl-3">
+      <header className="flex items-center justify-between gap-1 pt-2.5 pr-1.5 pb-2 pl-4">
         {renaming ? (
           <Input
             autoFocus
@@ -100,11 +100,11 @@ export function BoardColumn({
                 setRenaming(false);
               }
             }}
-            className="-ml-2 h-7 font-display text-[12px] font-semibold tracking-[0.06em] uppercase"
+            className="-ml-2 h-7 font-display text-[15px] font-bold"
           />
         ) : (
           <h2
-            className="min-w-0 truncate font-display text-[12px] font-semibold tracking-[0.08em] text-hud-text uppercase"
+            className="min-w-0 truncate font-display text-[15px] font-bold text-hud-text"
             onDoubleClick={() => {
               setNameDraft(list.name);
               setRenaming(true);
@@ -120,7 +120,7 @@ export function BoardColumn({
               Paste
             </Button>
           )}
-          <span className="hud-display px-1 text-sm text-hud-accent">{tasks.length}</span>
+          <span className="mx-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-hud-accent/10 px-1.5 text-xs font-bold text-hud-accent tabular-nums">{tasks.length}</span>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon-xs" aria-label={`Options for ${list.name}`}>
@@ -175,8 +175,8 @@ export function BoardColumn({
       <div
         ref={setNodeRef}
         className={cn(
-          "flex min-h-12 flex-1 flex-col gap-1.5 overflow-y-auto px-2 pb-1 transition-colors",
-          isOver && "rounded-sm bg-hud-accent/5",
+          "flex min-h-12 flex-1 flex-col gap-2 overflow-y-auto px-2.5 pb-1 transition-colors",
+          isOver && "rounded-lg bg-hud-accent/5",
         )}
       >
         <SortableContext items={tasks.map((t) => t.id)} strategy={verticalListSortingStrategy}>
@@ -194,7 +194,7 @@ export function BoardColumn({
 
         {showCompleted && completed.length > 0 && (
           <div className="mt-2 flex flex-col gap-1.5">
-            <p className="hud-label px-1 text-[9px]">Completed</p>
+            <p className="hud-label px-1">Completed</p>
             {completed.map((task) => (
               <TaskCardView
                 key={task.id}
@@ -254,7 +254,7 @@ export function AddListColumn({ onCreate }: { onCreate: (name: string) => Promis
     return (
       <Button
         variant="ghost"
-        className="h-10 w-[85vw] shrink-0 snap-start justify-start border border-dashed border-hud-line font-display text-[12px] font-semibold tracking-[0.06em] text-hud-muted uppercase sm:w-60 xl:w-48"
+        className="h-11 w-[85vw] shrink-0 snap-start justify-start rounded-2xl border border-dashed border-hud-line-strong text-sm font-semibold text-hud-muted sm:w-60 xl:w-48"
         onClick={() => setOpen(true)}
       >
         <Plus data-icon="inline-start" />

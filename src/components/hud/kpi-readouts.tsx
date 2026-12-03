@@ -46,7 +46,15 @@ export function KpiReadouts({ seo, paid, variant, className }: Props) {
   ];
 
   if (!corners) {
-    return <div className={cn("grid grid-cols-2 gap-x-4 gap-y-3", className)}>{readouts}</div>;
+    return (
+      <div className={cn("grid grid-cols-2 gap-4 lg:grid-cols-4", className)}>
+        {readouts.map((r, i) => (
+          <div key={i} className="hud-panel p-5">
+            {r}
+          </div>
+        ))}
+      </div>
+    );
   }
 
   const spots = ["left-0 top-2", "right-0 top-2", "left-0 bottom-2", "right-0 bottom-2"];
@@ -65,34 +73,35 @@ function ScheduleReadout({ label, s, alignRight }: { label: string; s: ScheduleH
   // Runs saved before `total` existed stored the client count as `clients`.
   const total = s ? (s.total ?? (s as ScheduleHealth & { clients?: number }).clients ?? 0) : 0;
   const delta = s && (
-    <span className={cn("hud-display text-[11px]", LEVEL_TEXT[s.level])}>
+    <span className={cn("hud-display text-[13px]", LEVEL_TEXT[s.level])}>
       {s.delta > 0 ? "+" : ""}
       {s.delta}pp
     </span>
   );
   return (
     <div className={alignRight ? "text-right" : undefined}>
-      <p className="hud-label text-[9px]">{label}</p>
+      <p className="hud-label">{label}</p>
       <p className={cn("flex items-baseline gap-1.5", alignRight && "justify-end")}>
         {alignRight && delta}
-        <span className="hud-display text-[28px] leading-tight">{s ? `${s.teamPct}%` : "–"}</span>
+        <span className="hud-display text-[32px] leading-tight">{s ? `${s.teamPct}%` : "–"}</span>
         {!alignRight && delta}
       </p>
+      {!s && <p className="mt-2 text-[13px] text-hud-faint">Waiting for the first briefing</p>}
       {s && (
         <>
           <div
-            className="relative mt-1 h-[3px] rounded-full bg-hud-line"
+            className="relative mt-2 h-1.5 rounded-full bg-hud-line"
             role="img"
             aria-label={`${s.teamPct}% complete against a baseline of ${s.baselinePct}%`}
           >
             <div className={cn("h-full rounded-full", LEVEL_BG[s.level])} style={{ width: `${Math.min(100, s.teamPct)}%` }} />
             <div
-              className="absolute -top-[3px] h-[9px] w-0.5 bg-hud-text"
+              className="absolute -top-1 h-3.5 w-0.5 rounded-full bg-hud-text"
               style={{ left: `${Math.min(100, s.baselinePct)}%` }}
               aria-hidden="true"
             />
           </div>
-          <p className="mt-1 text-[11px] text-hud-muted tabular-nums">
+          <p className="mt-1 text-[13px] text-hud-muted tabular-nums">
             {s.complete}/{total} · base {s.baselinePct}%
           </p>
         </>
@@ -116,9 +125,9 @@ function CountReadout({
 }) {
   return (
     <div className={alignRight ? "text-right" : undefined}>
-      <p className="hud-label text-[9px]">{label}</p>
-      <p className={cn("hud-display text-[28px] leading-tight", danger && "text-hud-danger")}>{value ?? "–"}</p>
-      <p className="text-[11px] text-hud-muted">{detail}</p>
+      <p className="hud-label">{label}</p>
+      <p className={cn("hud-display mt-1 text-[32px] leading-tight", danger && "text-hud-danger")}>{value ?? "–"}</p>
+      <p className="mt-2 text-[13px] text-hud-muted">{detail}</p>
     </div>
   );
 }

@@ -65,14 +65,14 @@ export function MessagesPanel({ messages, className }: { messages: DueMessage[];
                 <span className="block text-sm leading-5 font-semibold break-words">
                   {m.title} <span className="font-normal text-hud-muted">· {m.team}</span>
                 </span>
-                <span className="block text-[11px] text-hud-muted">{m.reason}</span>
+                <span className="block text-[13px] text-hud-muted">{m.reason}</span>
               </span>
               <button
                 type="button"
                 disabled={target !== null}
                 onClick={() => void review(m)}
                 aria-label={`Review the ${m.title} message to the ${m.team}`}
-                className="hud-label min-h-8 rounded-sm border border-hud-line-strong px-2.5 text-[9px] text-hud-text transition-colors hover:border-hud-accent/60 hover:text-hud-accent disabled:opacity-40"
+                className="min-h-8 rounded-lg border border-hud-line-strong bg-hud-panel-2 px-3 text-[13px] font-semibold text-hud-text transition-colors hover:border-hud-accent hover:text-hud-accent disabled:opacity-40"
               >
                 Review
               </button>

@@ -56,7 +56,7 @@ export function SeoPanel({ briefing, ...shared }: Shared & { briefing: LatestBri
   return (
     <PulsePanel
       id="seo-pulse"
-      title="Performance · SEO"
+      title="SEO performance"
       briefing="seo_manager"
       createdAt={briefing?.createdAt ?? null}
       overdueBy={o?.overdueByConsultant ?? null}
@@ -78,7 +78,7 @@ export function PaidPanel({ briefing, ...shared }: Shared & { briefing: LatestBr
   return (
     <PulsePanel
       id="paid-pulse"
-      title="Performance · Paid"
+      title="Paid performance"
       briefing="paid_marketing_manager"
       createdAt={briefing?.createdAt ?? null}
       overdueBy={o?.overdueByConsultant ?? null}
@@ -129,16 +129,16 @@ function PulsePanel({
         detail={createdAt ? ranAt.format(new Date(createdAt)) : "manager briefing"}
       />
       {createdAt === null ? (
-        <p className="text-sm text-hud-muted">No briefing yet. It runs on weekdays between 06:00 and 07:00.</p>
+        <p className="hud-panel px-5 py-4 text-sm text-hud-muted">No briefing yet. It runs on weekdays between 06:00 and 07:00.</p>
       ) : (
-        <div className="hud-panel flex flex-col gap-3 p-3">
-          <dl className="grid grid-cols-4 gap-1.5">
+        <div className="hud-panel flex flex-col gap-4 p-5">
+          <dl className="grid grid-cols-4 gap-2">
             {chips.map((c) => (
-              <div key={c.name} className="rounded-sm bg-hud-panel-2 px-1 py-1.5 text-center">
-                <dd className={cn("hud-display text-lg leading-none", (c.value ?? 0) > 0 ? "text-hud-text" : "text-hud-faint")}>
+              <div key={c.name} className="rounded-lg bg-hud-panel px-1 py-2.5 text-center">
+                <dd className={cn("hud-display text-xl leading-none", (c.value ?? 0) > 0 ? "text-hud-text" : "text-hud-faint")}>
                   {c.value ?? "–"}
                 </dd>
-                <dt className="mt-1 text-[10px] leading-tight text-hud-muted">{c.name}</dt>
+                <dt className="mt-1.5 text-xs leading-tight text-hud-muted">{c.name}</dt>
               </div>
             ))}
           </dl>
@@ -196,9 +196,9 @@ export function OverdueByPerson({
 
   return (
     <div>
-      <span className="hud-label text-[9px]">{label}</span>
+      <span className="hud-label">{label}</span>
       {people.length === 0 ? (
-        <p className="pt-1.5 text-[12px] text-hud-muted">{empty}</p>
+        <p className="pt-1.5 text-[13px] text-hud-muted">{empty}</p>
       ) : (
         <ul className="mt-1">
           {shown.map((p) => {
@@ -209,16 +209,16 @@ export function OverdueByPerson({
               <li
                 key={p.name}
                 className={cn(
-                  "grid items-center gap-2.5 border-b border-hud-line py-1.5 last:border-b-0",
+                  "grid items-center gap-3 py-2",
                   NUDGES_ENABLED ? "grid-cols-[minmax(0,1fr)_auto_auto]" : "grid-cols-[minmax(0,1fr)_auto]",
                 )}
               >
                 <span className="min-w-0">
-                  <span className="block truncate text-[12px] font-medium" title={p.name}>
+                  <span className="block truncate text-[13px] font-semibold" title={p.name}>
                     {p.name}
                   </span>
-                  <span className="mt-1 block h-[3px] rounded-full bg-hud-line" aria-hidden="true">
-                    <span className="block h-full rounded-full bg-hud-danger" style={{ width: `${(p.count / max) * 100}%` }} />
+                  <span className="mt-1.5 block h-1.5 rounded-full bg-hud-panel" aria-hidden="true">
+                    <span className="block h-full rounded-full bg-[color-mix(in_oklab,var(--hud-danger)_75%,transparent)]" style={{ width: `${(p.count / max) * 100}%` }} />
                   </span>
                 </span>
                 <span className="hud-display text-sm tabular-nums">{p.count}</span>
@@ -235,7 +235,7 @@ export function OverdueByPerson({
                   }
                   aria-label={`Draft a nudge to ${p.name}${sentAt ? ", already nudged" : ""}`}
                   className={cn(
-                    "hud-label min-h-7 min-w-14 rounded-sm border px-2 text-[9px] transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+                    "hud-label min-h-7 min-w-14 rounded-sm border px-2 transition-colors disabled:cursor-not-allowed disabled:opacity-40",
                     sentAt
                       ? "border-hud-line text-hud-faint hover:text-hud-text"
                       : "border-hud-line-strong text-hud-muted hover:border-hud-accent hover:text-hud-accent",
@@ -248,7 +248,7 @@ export function OverdueByPerson({
           })}
         </ul>
       )}
-      {more > 0 && <p className="pt-1.5 text-[11px] text-hud-muted">+ {more} more</p>}
+      {more > 0 && <p className="pt-1.5 text-[13px] text-hud-muted">+ {more} more</p>}
       <NudgeDialog
         target={target}
         onClose={() => setTarget(null)}
@@ -310,20 +310,20 @@ export function SltPanel({ summary, className }: { summary: SltSummary | null; c
     <section aria-labelledby="slt-heading" className={className}>
       <SectionHeading
         id="slt-heading"
-        title="SLT"
-        detail="weekly brief"
+        title="SLT brief"
+        detail="every Monday"
         aside={
-          <Link href="/slt" className="hud-label shrink-0 text-[9px] whitespace-nowrap hover:text-hud-accent">
-            {summary ? `Week of ${shortUkDate(summary.weekOf)}` : "Open brief"} <ArrowRight className="inline size-3" />
+          <Link href="/slt" className="shrink-0 text-[13px] font-semibold whitespace-nowrap text-hud-accent hover:text-[var(--accent-hover)]">
+            {summary ? `Week of ${shortUkDate(summary.weekOf)}` : "Open brief"} <ArrowRight className="inline size-3.5" />
           </Link>
         }
       />
-      <div className="hud-panel flex items-center gap-3 px-3 py-2.5">
+      <div className="hud-panel flex items-center gap-3 px-5 py-4">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold">{next ? `Mon ${shortUkDate(next.date)}, 07:00` : "Monday, 07:00"}</p>
-          <p className="text-[11px] text-hud-muted">Ready for the 09:00 SLT</p>
+          <p className="text-[15px] font-semibold">{next ? `Mon ${shortUkDate(next.date)}, 07:00` : "Monday, 07:00"}</p>
+          <p className="text-[13px] text-hud-muted">Ready for the 09:00 SLT</p>
         </div>
-        <span className="hud-display text-sm text-hud-accent uppercase tabular-nums">
+        <span className="rounded-full bg-[color-mix(in_oklab,var(--hud-accent)_10%,transparent)] px-3 py-1 text-[13px] font-bold text-hud-accent tabular-nums">
           {next && now ? countdown(next.at.getTime() - now.getTime()) : "–"}
         </span>
       </div>

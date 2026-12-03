@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Mic } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { createTask, setTaskCompleted } from "@/app/actions";
@@ -19,15 +19,8 @@ import { KpiReadouts } from "./kpi-readouts";
 import { DueTodayPanel, MessagesPanel } from "./message-panels";
 import { NUDGES_ENABLED } from "@/lib/features";
 import { NextMoves, ruleMoves } from "./next-moves";
-import type { OrbState } from "./orb";
-import { OrbFooter, OrbStage } from "./orb-slot";
 import { HeadingLink, SectionHeading } from "./section-heading";
 
-// How long the orb shows "working" at minimum after a save, so it reads.
-const WORKING_MIN_MS = 1200;
-const PREVIEW_MS = 4000;
-
-const SKILLS = ["SEO Map", "Google Ads Build", "Technical Audit", "QA Review"];
 
 type Props = {
   board: BoardData;
@@ -41,8 +34,8 @@ type Props = {
   onOpenBoard: () => void;
 };
 
-// Three columns on desktop: do (left), the core (centre), team pulse
-// (right). Phones get one column, ordered by what Alex needs first.
+// Overview: welcome band, quick capture, the four headline numbers, then
+// the day (left) and the briefings (right). One column on phones.
 export function CommandView({ board, agentQueue, seoBriefing, paidBriefing, sltSummary, nudges, messages, dueToday, onOpenBoard }: Props) {
   const today = board.lists.find((l) => l.key === TODAY_KEY);
   const todayCards = today ? (board.open[today.id] ?? []) : [];
@@ -56,16 +49,9 @@ export function CommandView({ board, agentQueue, seoBriefing, paidBriefing, sltS
   const [draft, setDraft] = useState("");
   const [focused, setFocused] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [preview, setPreview] = useState<OrbState | null>(null);
   // Cards ticked off here disappear at once, then the refresh confirms.
   const [doneIds, setDoneIds] = useState<string[]>([]);
-  const previewTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const captureRef = useRef<HTMLInputElement>(null);
-
-  const orbState: OrbState =
-    preview ?? (saving ? "working" : focused && draft.trim() ? "listening" : "idle");
-
-  useEffect(() => () => clearTimeout(previewTimer.current), []);
 
   // Press N anywhere to jump to the command bar, as on the board.
   useEffect(() => {
@@ -80,21 +66,12 @@ export function CommandView({ board, agentQueue, seoBriefing, paidBriefing, sltS
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  function previewState(state: OrbState) {
-    clearTimeout(previewTimer.current);
-    setPreview(state);
-    previewTimer.current = setTimeout(() => setPreview(null), PREVIEW_MS);
-  }
-
   async function capture() {
     const title = draft.trim();
     if (!title || !today || saving) return;
     setSaving(true);
     setDraft("");
-    const started = Date.now();
     const res = await createTask({ title, listId: today.id });
-    const wait = WORKING_MIN_MS - (Date.now() - started);
-    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     setSaving(false);
     if (res.ok) {
       toast.success("Added to Today");
@@ -132,161 +109,148 @@ export function CommandView({ board, agentQueue, seoBriefing, paidBriefing, sltS
     onJump: jump,
   });
 
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const awaitingPlans = agentQueue?.total ?? 0;
+  const summary = [
+    { label: "in Inbox", value: inboxCards.length },
+    { label: "for today", value: visibleToday.length },
+    { label: awaitingPlans === 1 ? "plan to approve" : "plans to approve", value: awaitingPlans },
+  ];
+
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col overflow-clip">
-      <div className="pointer-events-none absolute inset-x-[-25%] bottom-0 h-[70%] hud-floor" aria-hidden="true" />
-
-      <div className="relative flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-4 lg:grid lg:grid-cols-[300px_minmax(0,1fr)_320px] lg:overflow-hidden xl:grid-cols-[340px_minmax(0,1fr)_340px]">
-        {/* Left: what to do. On phones its sections are reordered. */}
-        <div className="contents lg:flex lg:min-h-0 lg:flex-col lg:gap-6 lg:overflow-y-auto lg:pr-1">
-          <NextMoves className="order-2 lg:order-none" moves={moves} />
-
-          <section aria-labelledby="today-heading" className="order-3 lg:order-none">
-            <SectionHeading
-              id="today-heading"
-              title="Today"
-              detail={`${visibleToday.length} ${visibleToday.length === 1 ? "card" : "cards"}`}
-              aside={
-                <HeadingLink onClick={onOpenBoard}>
-                  Open board <ArrowRight className="inline size-3" />
-                </HeadingLink>
-              }
-            />
-            {visibleToday.length === 0 ? (
-              <p className="text-sm text-hud-muted">Today is clear. Capture something to get started.</p>
-            ) : (
-              <ul className="flex flex-col gap-1.5">
-                {visibleToday.map((task) => {
-                  const sub = [task.client_id && clientNames[task.client_id], task.team_member].filter(Boolean).join(" · ");
-                  return (
-                    <li
-                      key={task.id}
-                      className="flex items-start gap-2.5 rounded-sm border border-hud-line bg-hud-panel/70 px-3 py-2"
-                    >
-                      <input
-                        type="checkbox"
-                        onChange={() => void complete(task.id)}
-                        aria-label={`Mark "${task.title}" done`}
-                        className="mt-0.5 size-4 shrink-0 accent-[var(--hud-accent)]"
-                      />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm leading-5 break-words">{task.title}</span>
-                        {sub && <span className="block text-[11px] text-hud-muted">{sub}</span>}
-                        {task.labels.length > 0 && (
-                          <span className="mt-1 flex flex-wrap gap-1">
-                            {task.labels.map((l) => (
-                              <LabelChip key={l} id={l} />
-                            ))}
-                          </span>
-                        )}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
-
-          <AgentQueue className="order-7 lg:order-none" queue={agentQueue} />
-        </div>
-
-        {/* Centre: the core. The orb and its corner readouts are desktop only. */}
-        <div className="contents lg:flex lg:min-h-0 lg:flex-col lg:items-center lg:gap-4 lg:overflow-y-auto">
-          <div className="hidden min-h-[340px] w-full max-w-[720px] flex-1 lg:block">
-            <OrbStage state={orbState}>
-              <KpiReadouts variant="corners" seo={seo} paid={paid} />
-            </OrbStage>
-          </div>
-
-          <KpiReadouts variant="grid" seo={seo} paid={paid} className="order-4 lg:hidden" />
-
-          <div className="order-1 w-full lg:order-none lg:max-w-[560px]">
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                void capture();
-              }}
-            >
-              <div
-                className={cn(
-                  "flex items-center gap-2 rounded-md border border-hud-line-strong bg-hud-panel/90 py-1.5 pr-1.5 pl-3.5 transition-shadow",
-                  focused && "hud-glow",
-                )}
-              >
-                <input
-                  ref={captureRef}
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  onFocus={() => setFocused(true)}
-                  onBlur={() => setFocused(false)}
-                  placeholder={today ? "Add a card to Today, press Enter" : "Today list not found"}
-                  aria-label="Capture a card to Today"
-                  maxLength={500}
-                  disabled={!today}
-                  className="h-10 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-hud-faint md:text-sm"
-                />
-                <kbd className="hidden rounded-sm border border-hud-line-strong px-1.5 py-0.5 font-display text-[10px] text-hud-muted lg:inline">
-                  N
-                </kbd>
-                {/* TODO(step 6): voice capture. Same createTask path as typing. */}
-                <button
-                  type="button"
-                  disabled
-                  aria-disabled="true"
-                  title="Voice capture · coming soon"
-                  aria-label="Voice capture, coming soon"
-                  className="flex size-10 cursor-not-allowed items-center justify-center rounded-sm border border-dashed border-hud-line-strong text-hud-faint"
-                >
-                  <Mic className="size-4" />
-                </button>
-              </div>
-            </form>
-            <p className="hud-label mt-2 text-center text-[9px]" aria-live="polite">
-              {saving ? "Saving to Today" : "Lands at the bottom of Today"}
-              <span className="text-hud-faint"> · voice coming soon</span>
+    <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="mx-auto flex w-full max-w-[1376px] flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+        {/* Welcome band, in the portal's hero style. */}
+        <section className="relative overflow-hidden rounded-2xl bg-[var(--brand-ink)] px-6 py-7 text-white shadow-[var(--shadow-md)] sm:px-8">
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative brand pattern */}
+          <img
+            src="/brand/unity-pattern-dark.jpg"
+            alt=""
+            aria-hidden="true"
+            className="absolute top-0 right-0 hidden h-full w-[38%] object-cover object-left md:block"
+          />
+          <div
+            className="absolute top-0 right-[38%] hidden h-full w-40 bg-gradient-to-r from-[var(--brand-ink)] to-transparent md:block"
+            aria-hidden="true"
+          />
+          <div className="relative max-w-2xl">
+            <p className="text-xs font-bold tracking-[0.08em] text-[var(--purple-200)] uppercase">
+              {new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" }).format(new Date())}
             </p>
-
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Skills">
-              {SKILLS.map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  disabled
-                  aria-disabled="true"
-                  title="Coming soon"
-                  className="hud-label min-h-7 cursor-not-allowed rounded-full border border-hud-line bg-hud-panel/70 px-3 text-[9px] text-hud-muted"
-                >
-                  {name}
-                </button>
+            <h1 className="mt-2 font-display text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
+              {greeting}, Alex
+            </h1>
+            <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+              {summary.map((s) => (
+                <div key={s.label} className="flex items-baseline gap-2">
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="font-display text-2xl font-bold tabular-nums">{s.value}</dd>
+                  <span className="text-sm text-white/70" aria-hidden="true">{s.label}</span>
+                </div>
               ))}
-              <span className="hud-sample">Coming soon</span>
-            </div>
+            </dl>
+          </div>
+        </section>
+
+        {/* Quick capture. */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void capture();
+          }}
+          className="hud-panel p-2"
+        >
+          <div className={cn("flex items-center gap-2 rounded-lg pr-1 pl-3 transition-shadow", focused && "hud-glow")}>
+            <Plus className="size-5 shrink-0 text-hud-accent" aria-hidden="true" />
+            <input
+              ref={captureRef}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
+              placeholder={today ? "Add a card to Today and press Enter" : "Today list not found"}
+              aria-label="Capture a card to Today"
+              maxLength={500}
+              disabled={!today}
+              className="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-hud-faint"
+            />
+            <span className="hidden text-xs text-hud-faint sm:inline" aria-live="polite">
+              {saving ? "Saving…" : "Press N from anywhere"}
+            </span>
+            <button
+              type="submit"
+              disabled={!today || saving || !draft.trim()}
+              className="h-9 shrink-0 rounded-lg bg-hud-accent px-4 text-sm font-semibold text-[var(--hud-accent-ink)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Add
+            </button>
+          </div>
+        </form>
+
+        <KpiReadouts variant="grid" seo={seo} paid={paid} />
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
+            <section aria-labelledby="today-heading">
+              <SectionHeading
+                id="today-heading"
+                title="Today"
+                detail={`${visibleToday.length} ${visibleToday.length === 1 ? "card" : "cards"}`}
+                aside={
+                  <HeadingLink onClick={onOpenBoard}>
+                    Open board <ArrowRight className="inline size-3.5" />
+                  </HeadingLink>
+                }
+              />
+              {visibleToday.length === 0 ? (
+                <p className="hud-panel px-5 py-4 text-sm text-hud-muted">Today is clear. Add something above to get started.</p>
+              ) : (
+                <ul className="hud-panel divide-y divide-hud-line overflow-hidden">
+                  {visibleToday.map((task) => {
+                    const sub = [task.client_id && clientNames[task.client_id], task.team_member].filter(Boolean).join(" · ");
+                    return (
+                      <li key={task.id} className="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-hud-panel">
+                        <input
+                          type="checkbox"
+                          onChange={() => void complete(task.id)}
+                          aria-label={`Mark "${task.title}" done`}
+                          className="mt-0.5 size-[18px] shrink-0 accent-[var(--hud-accent)]"
+                        />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[15px] leading-6 font-semibold break-words">{task.title}</span>
+                          {sub && <span className="block text-[13px] text-hud-muted">{sub}</span>}
+                          {task.labels.length > 0 && (
+                            <span className="mt-1.5 flex flex-wrap gap-1.5">
+                              {task.labels.map((l) => (
+                                <LabelChip key={l} id={l} />
+                              ))}
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+
+            <NextMoves moves={moves} />
+            <AgentQueue queue={agentQueue} />
           </div>
 
-          <div className="hidden lg:block">
-            <OrbFooter state={orbState} onPreview={previewState} />
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
+            <SltPanel summary={sltSummary} />
+            {NUDGES_ENABLED && <MessagesPanel messages={messages} />}
+            <SeoPanel briefing={seoBriefing} inboxCount={inboxFrom("seo_manager")} onOpenBoard={onOpenBoard} nudges={nudges} />
+            <PaidPanel
+              briefing={paidBriefing}
+              inboxCount={inboxFrom("paid_marketing_manager")}
+              onOpenBoard={onOpenBoard}
+              nudges={nudges}
+            />
+            {NUDGES_ENABLED && <DueTodayPanel latest={dueToday} nudges={nudges} />}
           </div>
-        </div>
-
-        {/* Right: team pulse and the SLT brief. */}
-        <div className="contents lg:flex lg:min-h-0 lg:flex-col lg:gap-6 lg:overflow-y-auto lg:pl-1">
-          {NUDGES_ENABLED && <MessagesPanel className="order-5 lg:order-none" messages={messages} />}
-          <SeoPanel
-            className="order-5 lg:order-none"
-            briefing={seoBriefing}
-            inboxCount={inboxFrom("seo_manager")}
-            onOpenBoard={onOpenBoard}
-            nudges={nudges}
-          />
-          <PaidPanel
-            className="order-6 lg:order-none"
-            briefing={paidBriefing}
-            inboxCount={inboxFrom("paid_marketing_manager")}
-            onOpenBoard={onOpenBoard}
-            nudges={nudges}
-          />
-          {NUDGES_ENABLED && <DueTodayPanel className="order-6 lg:order-none" latest={dueToday} nudges={nudges} />}
-          <SltPanel className="order-8 lg:order-none" summary={sltSummary} />
         </div>
       </div>
     </div>

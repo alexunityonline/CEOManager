@@ -11,11 +11,11 @@ export function SectionHeading({
   aside?: React.ReactNode;
 }) {
   return (
-    <div className="mb-3 flex items-center gap-3">
-      <h2 id={id} className="hud-label shrink-0 text-hud-accent">
-        {title} <span className="text-hud-faint">· {detail}</span>
+    <div className="mb-3 flex items-baseline gap-3">
+      <h2 id={id} className="min-w-0 truncate font-display text-[17px] leading-6 font-bold text-hud-text">
+        {title} <span className="ml-1 font-sans text-[13px] font-normal text-hud-faint">{detail}</span>
       </h2>
-      <span className="h-px flex-1 bg-hud-line" aria-hidden="true" />
+      <span className="flex-1" aria-hidden="true" />
       {aside}
     </div>
   );
@@ -27,7 +27,7 @@ export function HeadingLink({ onClick, children }: { onClick: () => void; childr
     <button
       type="button"
       onClick={onClick}
-      className="hud-label shrink-0 text-[9px] whitespace-nowrap transition-colors hover:text-hud-accent"
+      className="shrink-0 text-[13px] font-semibold whitespace-nowrap text-hud-accent transition-colors hover:text-[var(--accent-hover)]"
     >
       {children}
     </button>

@@ -153,7 +153,7 @@ function PasteForm({ onClose }: { onClose: () => void }) {
 
       <div className="grid gap-1">
         <div className="flex items-center justify-between px-1">
-          <span className="hud-label text-[9px]">
+          <span className="hud-label">
             {chosen.length} of {preview.cards.length} ticked
           </span>
           <Button variant="ghost" size="xs" onClick={() => setTicked(ticked.map(() => !allTicked))}>
@@ -179,13 +179,13 @@ function PasteForm({ onClose }: { onClose: () => void }) {
                   {(card.tag || card.clientName || card.teamMember || card.similar) && (
                     <span className="mt-1 flex flex-wrap items-center gap-1">
                       {card.tag && (
-                        <span className="hud-label max-w-48 truncate rounded-sm border border-hud-line px-1 text-[9px]">
+                        <span className="hud-label max-w-48 truncate rounded-sm border border-hud-line px-1">
                           {card.tag}
                         </span>
                       )}
-                      {card.clientName && <span className="text-[11px] text-hud-muted">{card.clientName}</span>}
+                      {card.clientName && <span className="text-[13px] text-hud-muted">{card.clientName}</span>}
                       {card.teamMember && (
-                        <span className="inline-flex items-center gap-0.5 text-[11px] text-hud-muted">
+                        <span className="inline-flex items-center gap-0.5 text-[13px] text-hud-muted">
                           <UserRound className="size-3" aria-hidden="true" />
                           {card.teamMember}
                         </span>

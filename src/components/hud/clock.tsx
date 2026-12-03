@@ -10,17 +10,15 @@ const hoursMinutes = new Intl.DateTimeFormat("en-GB", {
   minute: "2-digit",
   hourCycle: "h23",
 });
-const seconds = new Intl.DateTimeFormat("en-GB", { timeZone: TIME_ZONE, second: "2-digit" });
 const longDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: TIME_ZONE,
   weekday: "short",
   day: "numeric",
   month: "short",
-  year: "numeric",
 });
 
 function subscribe(onTick: () => void) {
-  const id = setInterval(onTick, 1000);
+  const id = setInterval(onTick, 15_000);
   return () => clearInterval(id);
 }
 
@@ -34,14 +32,9 @@ export function Clock() {
   const date = now ? new Date(now * 1000) : null;
 
   return (
-    <div className="text-right" suppressHydrationWarning>
-      <p className="hud-display text-3xl leading-none text-hud-text sm:text-4xl">
-        {date ? hoursMinutes.format(date) : "--:--"}
-        <span className="ml-0.5 text-lg text-hud-accent sm:text-xl">
-          :{date ? seconds.format(date).padStart(2, "0") : "--"}
-        </span>
-      </p>
-      <p className="hud-label mt-1 text-[9px]">{date ? longDate.format(date) : " "}</p>
-    </div>
+    <p className="hidden items-baseline gap-2 text-sm text-hud-muted sm:flex" suppressHydrationWarning>
+      <span className="hidden lg:inline">{date ? longDate.format(date) : ""}</span>
+      <span className="hud-display text-base text-hud-text tabular-nums">{date ? hoursMinutes.format(date) : "--:--"}</span>
+    </p>
   );
 }

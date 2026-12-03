@@ -103,7 +103,7 @@ function NudgeForm({ draft, onDone }: Pick<Props, "onDone"> & { draft: NudgeDraf
 
       {group ? (
         <div className="min-w-0">
-          <p className="hud-label mb-1 text-[9px]">
+          <p className="hud-label mb-1">
             Goes to · {draft.people.length} {draft.people.length === 1 ? "person" : "people"}
           </p>
           <p className="text-[12px] break-words text-hud-muted">{draft.people.map((p) => p.name).join(", ")}</p>
@@ -162,7 +162,7 @@ function NudgeItems({ draft }: { draft: NudgeDraft }) {
   const more = draft.items.length - ITEMS_SHOWN;
   return (
     <div className="min-w-0">
-      <p className="hud-label mb-1 text-[9px]">
+      <p className="hud-label mb-1">
         {dueToday ? "Due today, still open" : "Overdue"} · {draft.items.length} {draft.items.length === 1 ? "item" : "items"}
       </p>
       <ul className="max-h-44 overflow-y-auto text-[12px]">
@@ -180,7 +180,7 @@ function NudgeItems({ draft }: { draft: NudgeDraft }) {
           </li>
         ))}
       </ul>
-      {more > 0 && <p className="pt-1 text-[11px] text-hud-muted">+ {more} more</p>}
+      {more > 0 && <p className="pt-1 text-[13px] text-hud-muted">+ {more} more</p>}
     </div>
   );
 }

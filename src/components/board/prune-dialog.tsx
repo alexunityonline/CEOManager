@@ -75,7 +75,7 @@ function PruneRow({
   return (
     <li className="rounded-sm border border-hud-line bg-hud-panel-2 p-2.5">
       <p className="text-sm leading-5 break-words">{card.title}</p>
-      <p className="mt-0.5 text-[11px] text-hud-muted">
+      <p className="mt-0.5 text-[13px] text-hud-muted">
         {listName} · untouched {days} days
       </p>
       {rescheduling ? (
