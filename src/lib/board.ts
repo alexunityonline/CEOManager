@@ -1,6 +1,6 @@
 // Board vocabulary shared by server and client. Labels must match the
 // check constraint in supabase/migrations/*_core_tables.sql. Lists live
-// in the lists table, so Max can add his own.
+// in the lists table, so Alex can add his own.
 
 export const MAX_LIST_NAME = 60;
 export const MAX_LISTS = 30;

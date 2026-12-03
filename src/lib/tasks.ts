@@ -103,7 +103,7 @@ export async function getLatestBriefing<Overview>(briefing: string): Promise<Lat
 const SUGGESTION_COUNT = 3;
 
 // Future cards worth a look today: no resurface date (those come back on
-// their own), oldest touch first. A dismissed card stays out until Max
+// their own), oldest touch first. A dismissed card stays out until Alex
 // next changes it. A snooze touches the card, so it goes to the back.
 export async function getFutureSuggestions(): Promise<Task[]> {
   const db = supabaseAdmin();
@@ -233,7 +233,7 @@ function planSummary(plan: unknown): string | null {
   return typeof text === "string" && text.trim() ? text.trim() : null;
 }
 
-// Jobs waiting on Max, planned first since those can be approved now.
+// Jobs waiting on Alex, planned first since those can be approved now.
 export async function getAgentQueue(): Promise<{ jobs: AgentQueueJob[]; total: number }> {
   const { data, count, error } = await supabaseAdmin()
     .from("agent_jobs")
@@ -258,7 +258,7 @@ export async function getAgentQueue(): Promise<{ jobs: AgentQueueJob[]; total: n
   return { jobs, total: count ?? jobs.length };
 }
 
-// Agent jobs in the approval queue that still need Max: queued (no plan yet)
+// Agent jobs in the approval queue that still need Alex: queued (no plan yet)
 // or planned (waiting for approval). Drives the favicon's "needs you" state.
 export async function getAwaitingAgentJobCount(): Promise<number | null> {
   const { count, error } = await supabaseAdmin()

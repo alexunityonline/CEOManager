@@ -4,7 +4,7 @@
 --   so it no longer holds the one-unfinished-job-per-card slot, and
 --   applying unity_bot again queues a fresh job.
 -- * action_feedback takes 'approved' and 'rejected', so every plan
---   decision is logged against the card. A plan Max keeps rejecting is
+--   decision is logged against the card. A plan Alex keeps rejecting is
 --   the evidence for tuning the agent later.
 
 alter table public.agent_jobs drop constraint agent_jobs_status_check;

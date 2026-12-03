@@ -4,7 +4,7 @@ import { INBOX_KEY, type BoardData } from "@/lib/board";
 export const APP_NAME = "CEO Manager";
 
 // The particle orb favicon. Idle is the default. Alert (amber) shows while
-// something is waiting on Max, see waitingOnOwner below.
+// something is waiting on Alex, see waitingOnOwner below.
 export function appIcons(state: "idle" | "alert"): Metadata["icons"] {
   const dir = `/icons/${state}`;
   return {
@@ -18,7 +18,7 @@ export function appIcons(state: "idle" | "alert"): Metadata["icons"] {
   };
 }
 
-// Items waiting on Max: the approval queue plus untriaged Inbox cards.
+// Items waiting on Alex: the approval queue plus untriaged Inbox cards.
 export function waitingOnOwner(board: BoardData, awaitingJobs: number | null): number {
   const inboxId = board.lists.find((l) => l.key === INBOX_KEY)?.id;
   const inboxCount = inboxId ? (board.open[inboxId]?.length ?? 0) : 0;

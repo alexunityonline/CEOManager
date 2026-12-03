@@ -1,6 +1,6 @@
-# AI OS
+# CEO Manager
 
-Max's personal operating system for Unity Online. See `CLAUDE.md` for the brief.
+Alex Pattenden's operating system for Unity Online. See `CLAUDE.md` for the brief.
 
 ## First run
 

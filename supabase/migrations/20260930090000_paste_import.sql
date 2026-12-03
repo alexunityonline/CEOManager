@@ -1,7 +1,7 @@
 -- Paste import for the Inbox.
 --
 -- Interim route for the Morning briefing until Microsoft Graph is
--- approved: Max pastes briefing text, each line becomes an Inbox card.
+-- approved: Alex pastes briefing text, each line becomes an Inbox card.
 -- Pasted text is only ever stored as card text. Nothing reads it as
 -- instructions.
 --

@@ -1,7 +1,7 @@
 -- Closed briefing cards stay closed until the item changes.
 --
 -- Each briefing card records a fingerprint of the item it was made from
--- (for example the due date and status of an overdue task). When Max
+-- (for example the due date and status of an overdue task). When Alex
 -- completes or archives the card and the item is still reported, the
 -- next run only makes a new card if the fingerprint has changed, or if
 -- the item had dropped out of a run in between and come back.

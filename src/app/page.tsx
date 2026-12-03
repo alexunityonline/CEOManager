@@ -18,7 +18,7 @@ const loadAwaitingJobs = cache(() => getAwaitingAgentJobCount().catch(() => null
 const loadDueMessages = cache(() => getDueMessages().catch(() => []));
 
 // The tab shows the amber orb and "(3) CEO Manager" while something is waiting on
-// Max. Every Server Action revalidates "/", which re-renders this too, so it
+// Alex. Every Server Action revalidates "/", which re-renders this too, so it
 // follows the board with no polling.
 export async function generateMetadata(): Promise<Metadata> {
   if (!isSupabaseConfigured()) return {};
@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     loadAwaitingJobs(),
     loadDueMessages(),
   ]);
-  // Group messages due to send wait on Max too.
+  // Group messages due to send wait on Alex too.
   const count = (board ? waitingOnOwner(board, awaitingJobs) : 0) + messages.length;
   return count > 0 ? { title: `(${count}) ${APP_NAME}`, icons: appIcons("alert") } : {};
 }

@@ -1,5 +1,5 @@
 -- Custom lists. Lists move from a fixed check constraint into their own
--- table, so Max can add, rename, reorder and archive them.
+-- table, so Alex can add, rename, reorder and archive them.
 --
 -- The five original lists become built-in rows with a stable key.
 -- Built-in lists can be renamed and reordered but never archived,
@@ -26,7 +26,7 @@ alter table public.lists enable row level security;
 revoke all on table public.lists from anon, authenticated;
 grant select, insert, update, delete on table public.lists to service_role;
 
--- Built-in lists for every existing user (today that is just Max).
+-- Built-in lists for every existing user (today that is just Alex).
 insert into public.lists (owner_id, key, name, position)
 select u.id, v.key, v.name, v.position
   from public.users u
@@ -79,7 +79,7 @@ as $$
 $$;
 
 -- ---------------------------------------------------------------------
--- reorder_lists: set the order of Max's lists in one step.
+-- reorder_lists: set the order of Alex's lists in one step.
 -- ---------------------------------------------------------------------
 create function public.reorder_lists(p_owner uuid, p_ids uuid[])
 returns void

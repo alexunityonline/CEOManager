@@ -53,7 +53,7 @@ create trigger clients_set_updated_at
   for each row execute function public.set_updated_at();
 
 -- ---------------------------------------------------------------------
--- tasks: Max's board. Lists are the "when", labels are the "state".
+-- tasks: Alex's board. Lists are the "when", labels are the "state".
 -- ---------------------------------------------------------------------
 create table public.tasks (
   id            uuid primary key default gen_random_uuid(),
@@ -198,7 +198,7 @@ create trigger agent_jobs_set_updated_at
   for each row execute function public.set_updated_at();
 
 -- ---------------------------------------------------------------------
--- nudges: drafted messages. Max reads every draft before it sends.
+-- nudges: drafted messages. Alex reads every draft before it sends.
 -- ---------------------------------------------------------------------
 create table public.nudges (
   id           uuid primary key default gen_random_uuid(),

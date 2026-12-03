@@ -152,7 +152,7 @@ export function matchClient(line: string, clients: ClientRef[]): ClientRef | nul
 // Team members as briefings record them: full names, sometimes several
 // joined with commas, sometimes a first name alone. Builds one list of
 // distinct people, dropping a first name alone when a full name covers
-// it, and anyone in `exclude` (Max himself, Unity Bot).
+// it, and anyone in `exclude` (Alex himself, Unity Bot).
 export function buildRoster(recorded: string[], exclude: string[]): string[] {
   const skip = new Set(exclude.map(normalise));
   const names = new Set<string>();

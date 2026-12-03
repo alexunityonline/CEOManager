@@ -1,7 +1,7 @@
 "use server";
 
 // Board mutations. Server Actions are reachable by direct POST, so every
-// input is validated here even though only Max uses the app for now.
+// input is validated here even though only Alex uses the app for now.
 // When auth arrives, each action also checks the signed-in user.
 
 import { revalidatePath } from "next/cache";
@@ -401,7 +401,7 @@ export async function snoozeSuggestion(input: { id: string }): Promise<ActionRes
   return { ok: true, data: undefined };
 }
 
-// Morning panel: stop suggesting this card until Max next changes it.
+// Morning panel: stop suggesting this card until Alex next changes it.
 // The card is left alone, so it still ages into the prune review.
 export async function dismissSuggestion(input: { id: string; reason: string | null }): Promise<ActionResult> {
   const ownerId = await getOwnerId();
@@ -439,7 +439,7 @@ export async function takeSuggestion(input: { id: string }): Promise<ActionResul
 
 // ---- Agent queue --------------------------------------------------------
 
-// Max approves the plan, not the trigger, so only a planned job can be
+// Alex approves the plan, not the trigger, so only a planned job can be
 // approved or rejected. Both decisions are logged against the card.
 export async function reviewAgentJob(input: { id: string; decision: "approved" | "rejected" }): Promise<ActionResult> {
   if (typeof input.id !== "string" || !UUID.test(input.id)) return fail("Unknown agent job.");
@@ -531,7 +531,7 @@ type PasteContext = {
 
 // Clients, team members and open cards to match pasted lines against.
 // Team members come from names briefings have recorded on cards, since
-// there is no team table yet. Max and Unity Bot are left out.
+// there is no team table yet. Alex and Unity Bot are left out.
 async function pasteContext(ownerId: string): Promise<PasteContext> {
   const db = supabaseAdmin();
   const [clientsRes, membersRes, ownerRes, openRes] = await Promise.all([

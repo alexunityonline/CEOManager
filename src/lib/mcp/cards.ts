@@ -83,7 +83,7 @@ async function openLists(ownerId: string): Promise<ListRow[]> {
 }
 
 // A list by built-in key (today, inbox, client, ideas...), full key, or
-// the name of any list, including Max's own. Board narrows the search.
+// the name of any list, including Alex's own. Board narrows the search.
 function resolveList(lists: ListRow[], ref: string, board?: BoardKind): ListRow {
   const raw = ref.trim().toLowerCase();
   const asKey = raw.replace(/[\s-]+/g, "_");
@@ -420,7 +420,7 @@ export async function todaySummary(): Promise<{ today: ListRundown; urgent: List
   const today = rundown(todayList);
   const urgent = rundown(urgentList);
 
-  // Lists can be renamed, so the rundown uses the names Max sees.
+  // Lists can be renamed, so the rundown uses the names Alex sees.
   const say = (r: ListRundown) =>
     r.count === 0
       ? `Nothing in ${r.list}.`

@@ -13,7 +13,7 @@ type Props = {
   className?: string;
 };
 
-// Jobs waiting on Max. He approves the plan, not the trigger, so only a
+// Jobs waiting on Alex. He approves the plan, not the trigger, so only a
 // planned job can be approved or rejected.
 export function AgentQueue({ queue, className }: Props) {
   // Jobs decided here disappear at once. The refresh that follows the

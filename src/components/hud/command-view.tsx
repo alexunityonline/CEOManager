@@ -41,7 +41,7 @@ type Props = {
 };
 
 // Three columns on desktop: do (left), the core (centre), team pulse
-// (right). Phones get one column, ordered by what Max needs first.
+// (right). Phones get one column, ordered by what Alex needs first.
 export function CommandView({ board, agentQueue, seoBriefing, paidBriefing, sltSummary, nudges, messages, dueToday, onOpenBoard }: Props) {
   const today = board.lists.find((l) => l.key === TODAY_KEY);
   const todayCards = today ? (board.open[today.id] ?? []) : [];

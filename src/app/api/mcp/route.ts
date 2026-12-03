@@ -98,11 +98,11 @@ function buildServer(): McpServer {
     {
       title: "Add card",
       description:
-        "Add a card to Max's task board in CEO Manager. Defaults to the Day to Day board, Inbox list, no labels. " +
+        "Add a card to Alex's task board in CEO Manager. Defaults to the Day to Day board, Inbox list, no labels. " +
         "Always creates the card. If similar open cards exist they come back in possible_duplicates: " +
-        "mention them to Max so he can decide, but the new card is already saved.",
+        "mention them to Alex so he can decide, but the new card is already saved.",
       inputSchema: {
-        title: z.string().min(1).max(MAX_TITLE).describe("Short card title, as Max would write it."),
+        title: z.string().min(1).max(MAX_TITLE).describe("Short card title, as Alex would write it."),
         notes: z.string().max(MAX_NOTES).optional().describe("Optional detail. Keep client detail light."),
         board: board.optional().describe("day_to_day (default) or future, for work not for this week."),
         list: z.string().optional().describe(`Which list. ${LIST_HELP} Default: inbox, or imported on future.`),
@@ -128,7 +128,7 @@ function buildServer(): McpServer {
     {
       title: "List cards",
       description:
-        "List open cards on Max's board, optionally filtered by board, list, label or free text. " +
+        "List open cards on Alex's board, optionally filtered by board, list, label or free text. " +
         "Returns at most 50, with the total count. Use it to find a card_id before moving, updating or completing.",
       inputSchema: {
         board: board.optional(),

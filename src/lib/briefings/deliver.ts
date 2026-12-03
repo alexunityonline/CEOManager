@@ -20,7 +20,7 @@ export type DeliveryReport = {
   signals: number;
   created: number;
   repeated: number;
-  // Items whose card Max already closed and which have not changed.
+  // Items whose card Alex already closed and which have not changed.
   suppressed: number;
   errors: string[];
 };

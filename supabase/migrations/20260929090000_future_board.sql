@@ -34,7 +34,7 @@ select u.id, v.key, v.name, v.position, 'future'
   from public.users u
  cross join (values
    ('future_client', 'Client', 1000),
-   ('future_internal', 'Internal tooling / Jeff', 2000),
+   ('future_internal', 'Internal tooling', 2000),
    ('future_team', 'Team', 3000),
    ('future_slt', 'SLT', 4000),
    ('future_ideas', 'Ideas', 5000),
@@ -50,7 +50,7 @@ alter table public.tasks
   add column resurface_at date,
   add column effort text check (effort in ('quick', 'hour', 'half_day', 'project')),
   add column category text check (category in ('client', 'internal', 'team', 'slt', 'idea')),
-  -- Last time Max changed the card. Unlike updated_at, reordering and
+  -- Last time Alex changed the card. Unlike updated_at, reordering and
   -- briefing repeats do not count. Drives the morning suggestions and
   -- the 90 day prune.
   add column last_touched_at timestamptz,

@@ -1,5 +1,5 @@
 -- Briefing Inbox. Scheduled briefings land their actions as cards in a
--- built-in Inbox list, for Max to triage before 08:00.
+-- built-in Inbox list, for Alex to triage before 08:00.
 --
 -- Cards from a briefing record which briefing made them, the signal
 -- behind them and the team member involved. A stable source_key lets a
