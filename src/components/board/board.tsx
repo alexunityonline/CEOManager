@@ -474,7 +474,7 @@ export function Board({ initial, kind }: { initial: BoardData; kind: BoardKind }
         onDragEnd={handleDragEnd}
         onDragCancel={handleDragCancel}
       >
-        <main className="flex min-h-0 flex-1 snap-x snap-mandatory gap-4 overflow-x-auto px-4 py-4 sm:snap-none sm:px-6 lg:px-8">
+        <main className="flex min-h-0 flex-1 snap-x snap-mandatory items-start gap-3 overflow-x-auto px-4 py-4 sm:snap-none sm:px-6 lg:px-8">
           {visibleLists.map((l, i) => (
             <BoardColumn
               key={l.id}

@@ -82,7 +82,7 @@ export function BoardColumn({
   return (
     <section
       aria-label={list.name}
-      className="flex max-h-full w-[85vw] shrink-0 snap-start flex-col rounded-2xl bg-[color-mix(in_oklab,var(--hud-text)_4%,transparent)] sm:w-72 xl:w-auto xl:min-w-60 xl:flex-1"
+      className="flex h-fit max-h-full w-[85vw] shrink-0 snap-start flex-col rounded-2xl bg-[color-mix(in_oklab,var(--hud-text)_4%,transparent)] sm:w-[272px]"
     >
       <header className="flex items-center justify-between gap-1 pt-2.5 pr-1.5 pb-2 pl-4">
         {renaming ? (
@@ -175,7 +175,7 @@ export function BoardColumn({
       <div
         ref={setNodeRef}
         className={cn(
-          "flex min-h-12 flex-1 flex-col gap-2 overflow-y-auto px-2.5 pb-1 transition-colors",
+          "flex min-h-10 flex-col gap-2 overflow-y-auto px-2.5 pb-1 transition-colors",
           isOver && "rounded-lg bg-hud-accent/5",
         )}
       >
@@ -254,7 +254,7 @@ export function AddListColumn({ onCreate }: { onCreate: (name: string) => Promis
     return (
       <Button
         variant="ghost"
-        className="h-11 w-[85vw] shrink-0 snap-start justify-start rounded-2xl border border-dashed border-hud-line-strong text-sm font-semibold text-hud-muted sm:w-60 xl:w-48"
+        className="h-11 w-[85vw] shrink-0 snap-start justify-start rounded-2xl border border-dashed border-hud-line-strong text-sm font-semibold text-hud-muted sm:w-[272px]"
         onClick={() => setOpen(true)}
       >
         <Plus data-icon="inline-start" />
@@ -265,7 +265,7 @@ export function AddListColumn({ onCreate }: { onCreate: (name: string) => Promis
 
   return (
     <form
-      className="hud-panel flex h-fit w-[85vw] shrink-0 snap-start flex-col gap-2 p-2 sm:w-60"
+      className="hud-panel flex h-fit w-[85vw] shrink-0 snap-start flex-col gap-2 p-2 sm:w-[272px]"
       onSubmit={(e) => {
         e.preventDefault();
         void submit();
